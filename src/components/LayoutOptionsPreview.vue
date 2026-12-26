@@ -1,11 +1,11 @@
 <template>
-  <div class="comparison p-4 bg-gray-900" :aria-label="t('layoutOptions.comparePreview')" data-layout-comparison>
+  <div class="comparison p-4 bg-background" :aria-label="t('layoutOptions.comparePreview')" data-layout-comparison>
     <div class="comparison-layout">
-      <figure class="reference min-w-0 rounded-lg border border-gray-700 p-3 bg-gray-900 self-center" data-reference-layout>
-        <figcaption class="text-sm font-semibold text-white text-center mb-3">{{ t('layoutOptions.referenceLayout') }}</figcaption>
+      <figure class="reference min-w-0 rounded-md border border-border-subtle-01 p-3 bg-background self-center" data-reference-layout>
+        <figcaption class="text-sm font-semibold text-text-primary text-center mb-3">{{ t('layoutOptions.referenceLayout') }}</figcaption>
         <KeyboardPreviewSvg :keys="comparison.referenceKeys" :bounds="comparison.referenceBounds" :markers="markers" :label="t('layoutOptions.referenceLayout')" />
-        <p v-if="comparison.referenceKeys.length === 0" class="text-xs text-gray-500 text-center py-2">{{ t('layoutOptions.noKeys') }}</p>
-        <div v-if="comparison.groups.length > 0" class="flex flex-wrap justify-center gap-x-3 gap-y-1 mt-3 text-xs text-gray-400">
+        <p v-if="comparison.referenceKeys.length === 0" class="text-xs text-text-helper text-center py-2">{{ t('layoutOptions.noKeys') }}</p>
+        <div v-if="comparison.groups.length > 0" class="flex flex-wrap justify-center gap-x-3 gap-y-1 mt-3 text-xs text-text-secondary">
           <span v-for="group in comparison.groups" :key="group.group.index">{{ selectedName(group) }}</span>
         </div>
       </figure>

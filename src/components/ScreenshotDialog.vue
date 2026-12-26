@@ -1,39 +1,40 @@
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
     @click.self="$emit('close')"
   >
-    <div class="flex flex-col max-w-[95vw] max-h-[95vh]">
+    <div class="flex flex-col rounded-lg max-w-[95vw] max-h-[95vh]">
       <!-- ヘッダー -->
-      <div class="flex items-center justify-between bg-gray-800 px-4 py-3 rounded-t-lg">
-        <span class="text-white font-medium">{{ t('dialogs.screenshot.title') }}</span>
+      <div class="flex items-center justify-between rounded-t-lg bg-layer-02 px-4 py-3">
+        <span class="text-text-primary font-medium">{{ t('dialogs.screenshot.title') }}</span>
         <div class="flex items-center gap-4">
           <!-- タイトル表示トグル -->
           <label class="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
               v-model="showTitle"
-              class="w-4 h-4 rounded bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-500 focus:ring-offset-gray-800"
+              class="w-4 h-4 accent-interactive"
             />
-            <span class="text-sm text-gray-300">{{ t('dialogs.screenshot.showTitle') }}</span>
+            <span class="text-xs text-text-secondary">{{ t('dialogs.screenshot.showTitle') }}</span>
           </label>
           <button
             @click="$emit('close')"
-            class="text-gray-400 hover:text-white transition-colors"
+            :aria-label="t('common.close')"
+            class="text-text-secondary hover:text-text-primary transition-colors"
           >
-            <i class="fa-solid fa-xmark text-xl"></i>
+            <X :size="20" class="inline-block" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       <!-- キーボードレイアウト -->
-      <div class="bg-gray-900 p-6 overflow-auto">
+      <div class="bg-background p-6 overflow-auto">
         <template v-if="editorStore.layoutOptionPreview && editorStore.layoutOptionPreviewMode === 'compare'">
           <LayoutOptionsPreview :interactive="false" class="w-[85vw]" />
-          <div v-if="showTitle" class="text-center text-gray-200 mt-4">
-            <p v-if="store.layout.name" class="text-lg font-semibold">{{ store.layout.name }}</p>
-            <p v-if="store.layout.metadata?.author" class="text-sm text-gray-400">by {{ store.layout.metadata.author }}</p>
+          <div v-if="showTitle" class="text-center text-text-primary mt-4">
+            <p v-if="store.layout.name" class="text-base font-semibold">{{ store.layout.name }}</p>
+            <p v-if="store.layout.metadata?.author" class="text-sm text-text-secondary">by {{ store.layout.metadata.author }}</p>
           </div>
         </template>
         <svg
@@ -88,7 +89,7 @@
       </div>
 
       <!-- フッター -->
-      <div class="bg-gray-800 px-4 py-3 text-center text-sm text-gray-400">
+      <div class="rounded-b-lg bg-layer-02 px-4 py-3 text-center text-sm text-text-secondary">
         {{ t('dialogs.screenshot.hint') }}
       </div>
     </div>
@@ -96,6 +97,7 @@
 </template>
 
 <script setup lang="ts">
+import { X } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeyboardStore } from '../stores/keyboard'

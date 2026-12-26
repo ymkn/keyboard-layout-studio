@@ -24,6 +24,8 @@ export default {
   },
 
   header: {
+    useWhite: 'Switch to light theme',
+    useDark: 'Switch to dark theme',
     layoutType: 'Layout:',
     loginWithGitHub: 'Login with GitHub',
     saveToLocal: 'Save to local',

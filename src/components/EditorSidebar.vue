@@ -1,6 +1,6 @@
 <template>
-  <aside class="w-80 flex-shrink-0 min-h-0 flex flex-col bg-gray-800 border-l border-gray-700">
-    <div role="tablist" :aria-label="t('sidebar.title')" class="grid grid-cols-[1fr_1.6fr] shrink-0 border-b border-gray-700">
+  <aside class="w-80 flex-shrink-0 min-h-0 flex flex-col bg-layer-01 border-l border-border-subtle-01">
+    <div role="tablist" :aria-label="t('sidebar.title')" class="grid grid-cols-[1fr_1.6fr] shrink-0 border-b border-border-subtle-01">
       <button
         :id="`${id}-properties-tab`" ref="propertiesTabRef" type="button" role="tab"
         :aria-selected="editorStore.sidebarTab === 'properties'" :aria-controls="`${id}-properties-panel`"
@@ -25,8 +25,8 @@
       role="tabpanel" :aria-labelledby="`${id}-properties-tab`" class="flex-1 min-h-0 overflow-auto"
     >
       <div v-if="editorStore.layoutOptionPreview" class="p-4 space-y-3">
-        <p class="text-sm text-gray-400">{{ t('sidebar.previewActive') }}</p>
-        <button type="button" @click="editorStore.setLayoutOptionPreview(false)" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm">{{ t('sidebar.returnToEditing') }}</button>
+        <p class="text-sm text-text-secondary">{{ t('sidebar.previewActive') }}</p>
+        <button type="button" @click="editorStore.setLayoutOptionPreview(false)" class="px-3 py-2 btn-primary text-sm">{{ t('sidebar.returnToEditing') }}</button>
       </div>
       <PropertyPanel v-show="!editorStore.layoutOptionPreview" active-tab="layout" />
     </div>
@@ -61,7 +61,7 @@ function focusTab(tab: SidebarTabType) {
 </script>
 
 <style scoped>
-.tab { @apply text-sm font-medium py-3 px-2 border-b-2 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400; }
-.active { @apply text-white border-blue-400 bg-gray-700/40; }
-.inactive { @apply text-gray-400 border-transparent hover:text-gray-200 hover:bg-gray-700/30; }
+.tab { @apply rounded-none text-sm font-medium py-3 px-2 border-b-2 whitespace-nowrap; }
+.active { @apply text-text-primary border-border-interactive font-semibold; }
+.inactive { @apply text-text-secondary border-transparent hover:bg-layer-02; }
 </style>

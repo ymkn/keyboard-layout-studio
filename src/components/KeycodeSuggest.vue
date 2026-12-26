@@ -15,7 +15,7 @@
       <ul
         v-if="showSuggestions && suggestions.length > 0"
         ref="listEl"
-        class="fixed z-[9999] max-h-60 overflow-y-auto bg-gray-800 border border-gray-600 rounded shadow-lg"
+        class="fixed rounded-lg z-[9999] max-h-60 overflow-y-auto bg-layer-02 border border-border-subtle-01"
         :style="floatStyle"
       >
         <li
@@ -23,12 +23,12 @@
           :key="item.code"
           @mousedown.prevent="selectItem(item.code)"
           :class="[
-            'px-3 py-1.5 cursor-pointer text-sm flex items-center gap-2',
-            index === activeIndex ? 'bg-blue-600 text-white' : 'text-gray-200 hover:bg-gray-700'
+            'px-3 py-2 cursor-pointer text-sm flex items-center gap-2',
+            index === activeIndex ? 'btn-primary' : 'text-text-primary hover:bg-layer-03'
           ]"
         >
           <span class="font-mono text-xs shrink-0">{{ item.code }}</span>
-          <span v-if="item.description" class="text-gray-400 text-xs truncate">{{ item.description }}</span>
+          <span v-if="item.description" class="text-xs truncate">{{ item.description }}</span>
         </li>
       </ul>
     </Teleport>

@@ -1,11 +1,11 @@
 <template>
-  <div class="h-screen flex flex-col bg-gray-900">
-    <header class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain" />
+  <div class="h-screen flex flex-col bg-background">
+    <header class="h-12 shrink-0 bg-background text-text-primary border-b border-border-subtle-00 px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <div class="flex shrink-0 items-center gap-3">
+        <img :src="logoSrc" alt="Keyboard Layout Studio" class="h-8 object-contain" />
         <button
           @click="showAboutDialog = true"
-          class="text-xs text-gray-400 hover:text-gray-300 transition-colors cursor-pointer"
+          class="text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
         >
           v{{ appVersion }}
         </button>
@@ -13,17 +13,21 @@
 
       <!-- 右側ボタングループ -->
       <div class="flex items-center gap-4">
+        <button type="button" class="p-2 text-icon-primary hover:bg-layer-01" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
+          <Sun v-if="theme === 'g100'" :size="20" aria-hidden="true" />
+          <Moon v-else :size="20" aria-hidden="true" />
+        </button>
         <!-- 言語切り替え -->
         <LanguageSelector />
 
         <!-- キーボードレイアウト設定 -->
         <div class="flex items-center gap-2">
-          <label for="keyboard-layout" class="text-sm text-gray-300">{{ t('header.layoutType') }}</label>
+          <label for="keyboard-layout" class="text-xs">{{ t('header.layoutType') }}</label>
           <select
             id="keyboard-layout"
             :value="store.keyboardLayout"
             @change="handleLayoutChange($event)"
-            class="px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 hover:bg-gray-600 transition-colors text-sm"
+            class="shell-select"
           >
             <option value="ANSI">ANSI</option>
             <option value="JIS">JIS</option>
@@ -32,55 +36,55 @@
 
         <button
           @click="showNewLayoutDialog = true"
-          class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+          class="shell-ghost"
         >
-          <i class="fa-solid fa-file-circle-plus"></i> {{ t('common.newLayout') }}
+          <FilePlus2 :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.newLayout') }}
         </button>
         <button
           @click="handleOpenLayout"
-          class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+          class="shell-ghost"
         >
-          <i class="fa-solid fa-folder-open"></i> {{ t('common.open') }}
+          <FolderOpen :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.open') }}
         </button>
         <!-- 保存ボタン + 保存先トグル -->
         <div class="flex items-center">
           <button
             @click="handleSaveLayout"
-            class="px-4 py-2 bg-gray-600 text-white rounded-l hover:bg-gray-700 transition-colors text-sm font-semibold border-r border-gray-500"
+            class="px-4 h-8 rounded-r-none bg-background-brand text-text-on-color font-semibold hover:brightness-90"
           >
-            <i class="fa-solid fa-floppy-disk"></i> {{ t('common.save') }}
+            <Save :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.save') }}
           </button>
-          <div class="flex rounded-r overflow-hidden border border-gray-600 border-l-0">
+          <div class="flex">
             <button
               @click="store.setSaveDestination('local')"
               :class="[
-                'px-3 py-2 text-sm transition-colors',
+                'px-3 h-8 rounded-none transition-colors',
                 store.saveDestination === 'local'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                  ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
+                  : 'shell-ghost'
               ]"
               :title="t('header.saveToLocal')"
             >
-              <i class="fa-solid fa-hard-drive"></i>
+              <HardDrive :size="20" class="inline-block" aria-hidden="true" />
             </button>
             <button
               @click="store.isLoggedIn ? store.setSaveDestination('gist') : (showGitHubLoginDialog = true)"
               :class="[
-                'px-3 py-2 text-sm transition-colors',
+                'px-3 h-8 rounded-l-none transition-colors',
                 store.saveDestination === 'gist'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-700 text-gray-400 hover:bg-gray-600',
-                !store.isLoggedIn && 'opacity-60'
+                  ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
+                  : 'shell-ghost',
+                !store.isLoggedIn && 'text-icon-secondary'
               ]"
               :title="store.isLoggedIn ? t('header.saveToGist') : t('header.pleaseLoginGitHub')"
             >
-              <i class="fa-brands fa-github"></i>
+              <Github :size="20" class="inline-block" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         <!-- GitHub関連 -->
-        <div class="border-l border-gray-600 pl-4 ml-2">
+        <div class="border-l border-border-strong-01 pl-4">
           <GitHubUserBadge
             v-if="store.isLoggedIn && store.githubAuth"
             :auth="store.githubAuth"
@@ -89,9 +93,9 @@
           <button
             v-else
             @click="showGitHubLoginDialog = true"
-            class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+            class="shell-ghost"
           >
-            <i class="fa-brands fa-github"></i> {{ t('header.loginWithGitHub') }}
+            <Github :size="20" class="inline-block" aria-hidden="true" /> {{ t('header.loginWithGitHub') }}
           </button>
         </div>
       </div>
@@ -99,16 +103,16 @@
 
     <div class="flex flex-1 overflow-hidden">
       <!-- メインエリア（タブ切り替え） -->
-      <main class="flex-1 flex flex-col overflow-hidden bg-gray-900">
+      <main class="flex-1 flex flex-col overflow-hidden bg-background">
         <!-- タブヘッダー -->
-        <div class="flex gap-1 px-4 pt-4 bg-gray-900">
+        <div class="flex px-4 bg-background border-b border-border-subtle-00">
           <button
             @click="activeTab = 'layout'"
             :class="[
-              'px-4 py-2 rounded-t transition-colors',
+              'px-4 py-2 rounded-none border-b-2 transition-colors',
               activeTab === 'layout'
-                ? 'bg-gray-800 text-white font-semibold'
-                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                ? 'border-border-interactive text-text-primary font-semibold'
+                : 'border-transparent text-text-secondary hover:bg-layer-01'
             ]"
           >
             {{ t('tabs.layout') }}
@@ -116,10 +120,10 @@
           <button
             @click="switchToJsonTab"
             :class="[
-              'px-4 py-2 rounded-t transition-colors',
+              'px-4 py-2 rounded-none border-b-2 transition-colors',
               activeTab === 'json'
-                ? 'bg-gray-800 text-white font-semibold'
-                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                ? 'border-border-interactive text-text-primary font-semibold'
+                : 'border-transparent text-text-secondary hover:bg-layer-01'
             ]"
           >
             {{ t('tabs.json') }}
@@ -129,9 +133,9 @@
         <!-- タブコンテンツ -->
         <div class="flex-1 overflow-hidden">
           <!-- レイアウトタブ -->
-          <div v-show="activeTab === 'layout'" class="h-full flex" @keydown="handleLayoutKeyDown">
+          <div v-show="activeTab === 'layout'" class="h-full flex overflow-x-auto" @keydown="handleLayoutKeyDown">
             <!-- キャンバスエリア -->
-            <div class="flex-1 overflow-auto">
+            <div class="flex-1 min-w-full md:min-w-0 overflow-auto">
               <KeyboardCanvas />
             </div>
             <EditorSidebar />
@@ -172,6 +176,7 @@
     <!-- 削除確認ダイアログ -->
     <ConfirmDialog
       :show="showDeleteConfirmDialog"
+      danger
       :title="t('dialogs.deleteLayout.title')"
       :message="t('dialogs.deleteLayout.message', { name: layoutToDelete?.filename })"
       :confirm-text="t('dialogs.deleteLayout.confirm')"
@@ -192,6 +197,7 @@
     <!-- バージョン情報ダイアログ -->
     <AboutDialog
       :show="showAboutDialog"
+      :logo-src="logoSrc"
       :version="appVersion"
       @cancel="showAboutDialog = false"
     />
@@ -206,8 +212,8 @@
     <div
       v-if="toast.isVisible.value"
       :class="[
-        'fixed top-20 right-4 text-white px-6 py-3 rounded shadow-lg z-50',
-        toast.type.value === 'success' ? 'bg-green-600' : 'bg-red-600'
+        'fixed rounded-lg top-20 right-4 bg-dark-surface text-text-on-color border-l-4 px-6 py-3 z-50',
+        toast.type.value === 'success' ? 'border-support-success' : 'border-support-error'
       ]"
     >
       {{ toast.message.value }}
@@ -216,7 +222,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { FilePlus2, FolderOpen, Github, HardDrive, Moon, Save, Sun } from 'lucide-vue-next'
+import { computed, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import KeyboardCanvas from './components/KeyboardCanvas.vue'
 import EditorSidebar from './components/EditorSidebar.vue'
@@ -242,6 +249,28 @@ const { t } = useI18n()
 
 // アプリケーションバージョン（package.jsonから自動取得）
 const appVersion = __APP_VERSION__
+
+const theme = ref<'g100' | 'white'>('g100')
+try {
+  if (localStorage.getItem(STORAGE_KEYS.THEME) === 'white') theme.value = 'white'
+} catch {
+  // ストレージを利用できない環境では既定のテーマを使う
+}
+document.documentElement.dataset.theme = theme.value
+const themeLabel = computed(() => t(theme.value === 'g100' ? 'header.useWhite' : 'header.useDark'))
+const logoSrc = computed(() =>
+  import.meta.env.BASE_URL + (theme.value === 'g100' ? 'kls-logo-dark.png' : 'kls-logo-light.png')
+)
+
+function toggleTheme() {
+  theme.value = theme.value === 'g100' ? 'white' : 'g100'
+  document.documentElement.dataset.theme = theme.value
+  try {
+    localStorage.setItem(STORAGE_KEYS.THEME, theme.value)
+  } catch {
+    // 保存できない場合も表示は切り替える
+  }
+}
 
 const store = useKeyboardStore()
 const editorStore = useEditorStore()

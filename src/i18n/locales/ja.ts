@@ -24,6 +24,8 @@ export default {
   },
 
   header: {
+    useWhite: 'ライトテーマに切り替え',
+    useDark: 'ダークテーマに切り替え',
     layoutType: 'レイアウト:',
     loginWithGitHub: 'GitHubでログイン',
     saveToLocal: 'ローカルに保存',

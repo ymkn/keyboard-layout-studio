@@ -8,41 +8,41 @@
       <!-- レイアウト画面のみメタデータを表示 -->
       <template v-if="props.activeTab === 'layout'">
         <!-- レイアウト情報 -->
-        <p class="text-sm text-gray-400">{{ t('propertyPanel.layoutInfo') }}</p>
+        <p class="text-sm text-text-secondary">{{ t('propertyPanel.layoutInfo') }}</p>
 
         <!-- タイトル -->
         <div class="property-section">
-          <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.title') }}</h3>
+          <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.title') }}</h3>
           <input
             v-model="title"
             @input="updateTitle"
             type="text"
             :placeholder="t('propertyPanel.titlePlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 control text-sm"
           />
         </div>
 
         <!-- 作者名 -->
         <div class="property-section">
-          <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.author') }}</h3>
+          <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.author') }}</h3>
           <input
             v-model="author"
             @input="updateAuthor"
             type="text"
             :placeholder="t('propertyPanel.authorPlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 control text-sm"
           />
         </div>
 
         <!-- 説明 -->
         <div class="property-section">
-          <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.description') }}</h3>
+          <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.description') }}</h3>
           <textarea
             v-model="description"
             @input="updateDescription"
             rows="4"
             :placeholder="t('propertyPanel.descriptionPlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm resize-none"
+            class="w-full px-3 py-2 control text-sm resize-none"
           ></textarea>
         </div>
 
@@ -50,11 +50,11 @@
 
         <!-- レジェンドフォント -->
         <div class="property-section">
-          <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.legendFont') }}</h3>
+          <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.legendFont') }}</h3>
           <select
             :value="store.layout.legendFont || ''"
             @change="updateLegendFont"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 control text-sm"
           >
             <option value="">{{ t('common.default') }}</option>
             <optgroup :label="t('propertyPanel.fontGroupGothic')">
@@ -76,7 +76,7 @@
           </select>
           <p
             v-if="store.layout.legendFont"
-            class="mt-2 text-xs text-gray-400"
+            class="mt-2 text-xs text-text-secondary"
             :style="{ fontFamily: `'${store.layout.legendFont}', sans-serif` }"
           >
             {{ t('propertyPanel.fontPreview') }}
@@ -85,39 +85,39 @@
 
         <!-- 追加情報 -->
         <div class="property-section">
-          <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.additionalInfo') }}</h3>
+          <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.additionalInfo') }}</h3>
           <div class="space-y-2 text-xs">
             <div class="flex justify-between">
-              <span class="text-gray-400">{{ t('propertyPanel.createdAt') }}</span>
-              <span class="text-gray-300">{{ formatDate(store.layout.metadata?.created) }}</span>
+              <span class="text-text-secondary">{{ t('propertyPanel.createdAt') }}</span>
+              <span class="text-text-secondary">{{ formatDate(store.layout.metadata?.created) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-gray-400">{{ t('propertyPanel.modifiedAt') }}</span>
-              <span class="text-gray-300">{{ formatDate(store.layout.metadata?.modified) }}</span>
+              <span class="text-text-secondary">{{ t('propertyPanel.modifiedAt') }}</span>
+              <span class="text-text-secondary">{{ formatDate(store.layout.metadata?.modified) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-gray-400">{{ t('propertyPanel.keyCount') }}</span>
-              <span class="text-gray-300">{{ store.keys.length }} {{ t('propertyPanel.keys') }}</span>
+              <span class="text-text-secondary">{{ t('propertyPanel.keyCount') }}</span>
+              <span class="text-text-secondary">{{ store.keys.length }} {{ t('propertyPanel.keys') }}</span>
             </div>
 
             <!-- 幅別内訳 -->
-            <div class="mt-3 pt-2 border-t border-gray-700">
-              <div class="font-semibold text-gray-300 mb-1">{{ t('propertyPanel.sizeBreakdown') }}</div>
+            <div class="mt-3 pt-2 border-t border-border-subtle-01">
+              <div class="font-semibold text-text-secondary mb-1">{{ t('propertyPanel.sizeBreakdown') }}</div>
               <div class="space-y-1 ml-2">
                 <!-- 特殊形状（形状別に表示） -->
                 <div v-for="[shape, count] in sortedSpecialShapeCounts" :key="shape" class="flex justify-between">
-                  <span class="text-gray-400">{{ getShapeDisplayName(shape) }}:</span>
-                  <span class="text-gray-300">{{ count }} {{ t('propertyPanel.keys') }}</span>
+                  <span class="text-text-secondary">{{ getShapeDisplayName(shape) }}:</span>
+                  <span class="text-text-secondary">{{ count }} {{ t('propertyPanel.keys') }}</span>
                 </div>
                 <!-- 縦長キー（高さが1uでない） -->
                 <div v-for="[size, count] in sortedVerticalCounts" :key="size" class="flex justify-between">
-                  <span class="text-gray-400">{{ size }}:</span>
-                  <span class="text-gray-300">{{ count }} {{ t('propertyPanel.keys') }}</span>
+                  <span class="text-text-secondary">{{ size }}:</span>
+                  <span class="text-text-secondary">{{ count }} {{ t('propertyPanel.keys') }}</span>
                 </div>
                 <!-- 通常の長方形（高さ1u）の幅別 -->
                 <div v-for="[width, count] in sortedWidthCounts" :key="width" class="flex justify-between">
-                  <span class="text-gray-400">{{ width }}u:</span>
-                  <span class="text-gray-300">{{ count }} {{ t('propertyPanel.keys') }}</span>
+                  <span class="text-text-secondary">{{ width }}u:</span>
+                  <span class="text-text-secondary">{{ count }} {{ t('propertyPanel.keys') }}</span>
                 </div>
               </div>
             </div>
@@ -127,41 +127,41 @@
 
       <!-- JSON画面では選択メッセージのみ -->
       <template v-else>
-        <p class="text-sm text-gray-400">{{ t('propertyPanel.selectKeyToEdit') }}</p>
+        <p class="text-sm text-text-secondary">{{ t('propertyPanel.selectKeyToEdit') }}</p>
       </template>
     </div>
 
-    <div v-else-if="store.selectedKeyIds.length > 1" class="text-gray-400">
+    <div v-else-if="store.selectedKeyIds.length > 1" class="text-text-secondary">
       <p class="text-sm mb-2">{{ t('propertyPanel.keysSelected', { count: store.selectedKeyIds.length }) }}</p>
-      <p class="text-xs text-gray-500">{{ t('propertyPanel.multiSelectInfo') }}</p>
-      <p class="text-xs text-gray-500 mt-2 whitespace-pre-line">{{ t('propertyPanel.multiSelectHint') }}</p>
+      <p class="text-xs text-text-helper">{{ t('propertyPanel.multiSelectInfo') }}</p>
+      <p class="text-xs text-text-helper mt-2 whitespace-pre-line">{{ t('propertyPanel.multiSelectHint') }}</p>
     </div>
 
     <div v-else-if="store.selectedKey" class="space-y-4">
       <!-- 形状 -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.shape') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.shape') }}</h3>
         <select
           :value="store.selectedKey.shape || 'rectangle'"
           @change="updateShape"
-          class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+          class="w-full px-2 py-1 control text-sm"
         >
           <option value="rectangle">{{ t('propertyPanel.shapeRectangle') }}</option>
           <option value="iso-enter">{{ t('propertyPanel.shapeIsoEnter') }}</option>
           <option value="big-ass-enter">{{ t('propertyPanel.shapeBigAssEnter') }}</option>
           <option value="circle">{{ t('propertyPanel.shapeCircle') }}</option>
         </select>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-text-helper mt-1">
           {{ getShapeDescription(store.selectedKey.shape || 'rectangle') }}
         </p>
       </div>
 
       <!-- 位置 -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.position') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.position') }}</h3>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs text-gray-400">X (u)</label>
+            <label class="text-xs text-text-secondary">X (u)</label>
             <input
               :ref="(el) => setInputRef(el, 'x')"
               type="number"
@@ -172,11 +172,11 @@
               @keydown.enter="handleEnterKey('x')"
               step="0.25"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 control text-sm"
             />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Y (u)</label>
+            <label class="text-xs text-text-secondary">Y (u)</label>
             <input
               :ref="(el) => setInputRef(el, 'y')"
               type="number"
@@ -187,7 +187,7 @@
               @keydown.enter="handleEnterKey('y')"
               step="0.25"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 control text-sm"
             />
           </div>
         </div>
@@ -195,10 +195,10 @@
 
       <!-- サイズ -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.size') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.size') }}</h3>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs text-gray-400">{{ t('propertyPanel.width') }} (u)</label>
+            <label class="text-xs text-text-secondary">{{ t('propertyPanel.width') }} (u)</label>
             <input
               :ref="(el) => setInputRef(el, 'width')"
               type="number"
@@ -211,13 +211,13 @@
               min="0.25"
               :disabled="!isShapeResizable"
               :class="[
-                'w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm',
+                'w-full px-2 py-1 control text-sm',
                 !isShapeResizable && 'opacity-50 cursor-not-allowed'
               ]"
             />
           </div>
           <div>
-            <label class="text-xs text-gray-400">{{ t('propertyPanel.height') }} (u)</label>
+            <label class="text-xs text-text-secondary">{{ t('propertyPanel.height') }} (u)</label>
             <input
               :ref="(el) => setInputRef(el, 'height')"
               type="number"
@@ -230,20 +230,20 @@
               min="0.25"
               :disabled="!isShapeResizable"
               :class="[
-                'w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm',
+                'w-full px-2 py-1 control text-sm',
                 !isShapeResizable && 'opacity-50 cursor-not-allowed'
               ]"
             />
           </div>
         </div>
-        <p v-if="!isShapeResizable" class="text-xs text-yellow-500 mt-1">
+        <p v-if="!isShapeResizable" class="text-xs text-text-primary border-l-4 border-support-warning pl-2 mt-1">
           {{ t('propertyPanel.fixedSizeShape') }}
         </p>
       </div>
 
       <!-- 回転 -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.rotation') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.rotation') }}</h3>
         <div class="flex items-center gap-2">
           <input
             :ref="(el) => setInputRef(el, 'rotation')"
@@ -254,16 +254,16 @@
             @blur="validateField('rotation', $event)"
             @keydown.enter="handleEnterKey('rotation')"
             step="3"
-            class="flex-1 px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+            class="flex-1 px-2 py-1 control text-sm"
           />
-          <span class="text-gray-400 text-sm">{{ t('propertyPanel.degrees') }}</span>
+          <span class="text-text-secondary text-sm">{{ t('propertyPanel.degrees') }}</span>
         </div>
-        <p class="text-xs text-gray-500 mt-1 whitespace-pre-line">{{ t('propertyPanel.rotationHint') }}</p>
+        <p class="text-xs text-text-helper mt-1 whitespace-pre-line">{{ t('propertyPanel.rotationHint') }}</p>
       </div>
 
       <!-- レジェンド -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.legends') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.legends') }}</h3>
         <div class="space-y-2">
           <!-- 上段 -->
           <div class="grid grid-cols-3 gap-1">
@@ -276,7 +276,7 @@
               @blur="validateField('topLeft', $event)"
               @keydown.enter="handleEnterKey('topLeft')"
               :placeholder="t('propertyPanel.legendTopLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -288,7 +288,7 @@
               @blur="validateField('topCenter', $event)"
               @keydown.enter="handleEnterKey('topCenter')"
               :placeholder="t('propertyPanel.legendTopCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -300,7 +300,7 @@
               @blur="validateField('topRight', $event)"
               @keydown.enter="handleEnterKey('topRight')"
               :placeholder="t('propertyPanel.legendTopRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -316,7 +316,7 @@
               @blur="validateField('centerLeft', $event)"
               @keydown.enter="handleEnterKey('centerLeft')"
               :placeholder="t('propertyPanel.legendCenterLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -328,7 +328,7 @@
               @blur="validateField('center', $event)"
               @keydown.enter="handleEnterKey('center')"
               :placeholder="t('propertyPanel.legendCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs font-semibold"
+              class="px-2 py-1 control text-xs font-semibold"
               :style="legendFontStyle"
             />
             <input
@@ -340,7 +340,7 @@
               @blur="validateField('centerRight', $event)"
               @keydown.enter="handleEnterKey('centerRight')"
               :placeholder="t('propertyPanel.legendCenterRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -356,7 +356,7 @@
               @blur="validateField('bottomLeft', $event)"
               @keydown.enter="handleEnterKey('bottomLeft')"
               :placeholder="t('propertyPanel.legendBottomLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -368,7 +368,7 @@
               @blur="validateField('bottomCenter', $event)"
               @keydown.enter="handleEnterKey('bottomCenter')"
               :placeholder="t('propertyPanel.legendBottomCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -380,7 +380,7 @@
               @blur="validateField('bottomRight', $event)"
               @keydown.enter="handleEnterKey('bottomRight')"
               :placeholder="t('propertyPanel.legendBottomRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 control text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -389,10 +389,10 @@
 
       <!-- キーマトリクス -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.keyMatrix') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.keyMatrix') }}</h3>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs text-gray-400">ROW</label>
+            <label class="text-xs text-text-secondary">ROW</label>
             <input
               :ref="(el) => setInputRef(el, 'row')"
               type="number"
@@ -400,11 +400,11 @@
               @input="updateMatrix('row', $event)"
               @keydown.enter="handleEnterKey('row')"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 control text-sm"
             />
           </div>
           <div>
-            <label class="text-xs text-gray-400">COL</label>
+            <label class="text-xs text-text-secondary">COL</label>
             <input
               :ref="(el) => setInputRef(el, 'col')"
               type="number"
@@ -412,7 +412,7 @@
               @input="updateMatrix('col', $event)"
               @keydown.enter="handleEnterKey('col')"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 control text-sm"
             />
           </div>
         </div>
@@ -420,7 +420,7 @@
 
       <!-- キーコード -->
       <div class="property-section">
-        <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.keycode') }}</h3>
+        <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.keycode') }}</h3>
         <div class="flex gap-2">
           <KeycodeSuggest
             ref="keycodeSuggestRef"
@@ -430,19 +430,17 @@
             @select="onKeycodeSelect"
             @enter="onKeycodeEnter"
             :placeholder="t('propertyPanel.keycodePlaceholder')"
-            input-class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm font-mono"
+            input-class="w-full px-2 py-1 control text-sm font-mono"
           />
           <button
             @click="showKeycodeDialog = true"
-            class="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors text-sm"
+            class="px-3 py-1 btn-tertiary transition-colors text-sm"
             :title="t('propertyPanel.selectKeycode')"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            <Search :size="20" aria-hidden="true" />
           </button>
         </div>
-        <div v-if="store.selectedKey.keycodes?.[store.currentLayer]" class="mt-1 text-xs text-gray-400">
+        <div v-if="store.selectedKey.keycodes?.[store.currentLayer]" class="mt-1 text-xs text-text-secondary">
           {{ getKeycodeLabel(store.selectedKey.keycodes[store.currentLayer]) }}
         </div>
       </div>
@@ -457,6 +455,7 @@
 </template>
 
 <script setup lang="ts">
+import { Search } from 'lucide-vue-next'
 import { ref, computed, nextTick, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeyboardStore } from '../stores/keyboard'
@@ -915,7 +914,7 @@ function formatDate(dateString?: string): string {
 
 <style scoped>
 .property-section {
-  @apply border-b border-gray-700 pb-4;
+  @apply border-b border-border-subtle-01 pb-4;
 }
 
 .property-section:last-child {

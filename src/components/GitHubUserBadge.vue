@@ -6,18 +6,19 @@
       :alt="auth.username"
       class="w-6 h-6 rounded-full"
     />
-    <span class="text-sm text-gray-300">{{ auth.username }}</span>
+    <span class="text-sm">{{ auth.username }}</span>
     <button
       @click="$emit('logout')"
-      class="text-gray-400 hover:text-white transition-colors"
+      class="opacity-80 hover:opacity-100 transition-colors"
       title="ログアウト"
     >
-      <i class="fa-solid fa-right-from-bracket"></i>
+      <LogOut :size="16" class="inline-block" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { LogOut } from 'lucide-vue-next'
 import type { GitHubAuth } from '../types/github'
 
 defineProps<{
