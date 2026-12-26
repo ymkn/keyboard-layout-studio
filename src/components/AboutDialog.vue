@@ -7,7 +7,7 @@
     <div class="rounded-lg bg-layer-02 p-6 max-w-md w-full mx-4 border border-border-subtle-02">
       <div class="flex flex-col items-center gap-4">
         <!-- ロゴ -->
-        <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-24 max-w-full object-contain bg-dark-surface" />
+        <img :src="logoSrc" alt="Keyboard Layout Studio" class="h-24 max-w-full object-contain" />
 
         <!-- バージョン -->
         <div class="text-text-secondary">
@@ -47,6 +47,7 @@ const { t } = useI18n()
 
 interface Props {
   show: boolean
+  logoSrc: string
   version: string
 }
 

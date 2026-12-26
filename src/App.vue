@@ -2,7 +2,7 @@
   <div class="h-screen flex flex-col bg-background">
     <header class="h-12 shrink-0 bg-background text-text-primary border-b border-border-subtle-00 px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
       <div class="flex shrink-0 items-center gap-3">
-        <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain bg-dark-surface" />
+        <img :src="logoSrc" alt="Keyboard Layout Studio" class="h-8 object-contain" />
         <button
           @click="showAboutDialog = true"
           class="text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
@@ -197,6 +197,7 @@
     <!-- バージョン情報ダイアログ -->
     <AboutDialog
       :show="showAboutDialog"
+      :logo-src="logoSrc"
       :version="appVersion"
       @cancel="showAboutDialog = false"
     />
@@ -257,6 +258,9 @@ try {
 }
 document.documentElement.dataset.theme = theme.value
 const themeLabel = computed(() => t(theme.value === 'g100' ? 'header.useWhite' : 'header.useDark'))
+const logoSrc = computed(() =>
+  import.meta.env.BASE_URL + (theme.value === 'g100' ? 'kls-logo-dark.png' : 'kls-logo-light.png')
+)
 
 function toggleTheme() {
   theme.value = theme.value === 'g100' ? 'white' : 'g100'
