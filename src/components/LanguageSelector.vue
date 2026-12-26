@@ -2,7 +2,7 @@
   <select
     :value="currentLocale"
     @change="handleChange"
-    class="px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 hover:bg-gray-600 transition-colors text-sm"
+    class="shell-select"
   >
     <option v-for="locale in availableLocales" :key="locale" :value="locale">
       {{ getLocaleLabel(locale) }}

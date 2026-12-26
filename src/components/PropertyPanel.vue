@@ -18,7 +18,7 @@
             @input="updateTitle"
             type="text"
             :placeholder="t('propertyPanel.titlePlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
           />
         </div>
 
@@ -30,7 +30,7 @@
             @input="updateAuthor"
             type="text"
             :placeholder="t('propertyPanel.authorPlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
           />
         </div>
 
@@ -42,7 +42,7 @@
             @input="updateDescription"
             rows="4"
             :placeholder="t('propertyPanel.descriptionPlaceholder')"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm resize-none"
+            class="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:outline-none text-sm resize-none"
           ></textarea>
         </div>
 
@@ -54,7 +54,7 @@
           <select
             :value="store.layout.legendFont || ''"
             @change="updateLegendFont"
-            class="w-full px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
+            class="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:outline-none text-sm"
           >
             <option value="">{{ t('common.default') }}</option>
             <optgroup :label="t('propertyPanel.fontGroupGothic')">
@@ -144,7 +144,7 @@
         <select
           :value="store.selectedKey.shape || 'rectangle'"
           @change="updateShape"
-          class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+          class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
         >
           <option value="rectangle">{{ t('propertyPanel.shapeRectangle') }}</option>
           <option value="iso-enter">{{ t('propertyPanel.shapeIsoEnter') }}</option>
@@ -172,7 +172,7 @@
               @keydown.enter="handleEnterKey('x')"
               step="0.25"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
             />
           </div>
           <div>
@@ -187,7 +187,7 @@
               @keydown.enter="handleEnterKey('y')"
               step="0.25"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
             />
           </div>
         </div>
@@ -211,7 +211,7 @@
               min="0.25"
               :disabled="!isShapeResizable"
               :class="[
-                'w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm',
+                'w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm',
                 !isShapeResizable && 'opacity-50 cursor-not-allowed'
               ]"
             />
@@ -230,7 +230,7 @@
               min="0.25"
               :disabled="!isShapeResizable"
               :class="[
-                'w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm',
+                'w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm',
                 !isShapeResizable && 'opacity-50 cursor-not-allowed'
               ]"
             />
@@ -254,7 +254,7 @@
             @blur="validateField('rotation', $event)"
             @keydown.enter="handleEnterKey('rotation')"
             step="3"
-            class="flex-1 px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+            class="flex-1 px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
           />
           <span class="text-gray-400 text-sm">{{ t('propertyPanel.degrees') }}</span>
         </div>
@@ -276,7 +276,7 @@
               @blur="validateField('topLeft', $event)"
               @keydown.enter="handleEnterKey('topLeft')"
               :placeholder="t('propertyPanel.legendTopLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -288,7 +288,7 @@
               @blur="validateField('topCenter', $event)"
               @keydown.enter="handleEnterKey('topCenter')"
               :placeholder="t('propertyPanel.legendTopCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -300,7 +300,7 @@
               @blur="validateField('topRight', $event)"
               @keydown.enter="handleEnterKey('topRight')"
               :placeholder="t('propertyPanel.legendTopRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -316,7 +316,7 @@
               @blur="validateField('centerLeft', $event)"
               @keydown.enter="handleEnterKey('centerLeft')"
               :placeholder="t('propertyPanel.legendCenterLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -328,7 +328,7 @@
               @blur="validateField('center', $event)"
               @keydown.enter="handleEnterKey('center')"
               :placeholder="t('propertyPanel.legendCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs font-semibold"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs font-semibold"
               :style="legendFontStyle"
             />
             <input
@@ -340,7 +340,7 @@
               @blur="validateField('centerRight', $event)"
               @keydown.enter="handleEnterKey('centerRight')"
               :placeholder="t('propertyPanel.legendCenterRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -356,7 +356,7 @@
               @blur="validateField('bottomLeft', $event)"
               @keydown.enter="handleEnterKey('bottomLeft')"
               :placeholder="t('propertyPanel.legendBottomLeft')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -368,7 +368,7 @@
               @blur="validateField('bottomCenter', $event)"
               @keydown.enter="handleEnterKey('bottomCenter')"
               :placeholder="t('propertyPanel.legendBottomCenter')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
             <input
@@ -380,7 +380,7 @@
               @blur="validateField('bottomRight', $event)"
               @keydown.enter="handleEnterKey('bottomRight')"
               :placeholder="t('propertyPanel.legendBottomRight')"
-              class="px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-xs"
+              class="px-2 py-1 bg-gray-700 text-white border border-gray-600 text-xs"
               :style="legendFontStyle"
             />
           </div>
@@ -400,7 +400,7 @@
               @input="updateMatrix('row', $event)"
               @keydown.enter="handleEnterKey('row')"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
             />
           </div>
           <div>
@@ -412,7 +412,7 @@
               @input="updateMatrix('col', $event)"
               @keydown.enter="handleEnterKey('col')"
               min="0"
-              class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+              class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
             />
           </div>
         </div>
@@ -430,11 +430,11 @@
             @select="onKeycodeSelect"
             @enter="onKeycodeEnter"
             :placeholder="t('propertyPanel.keycodePlaceholder')"
-            input-class="w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm font-mono"
+            input-class="w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm font-mono"
           />
           <button
             @click="showKeycodeDialog = true"
-            class="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors text-sm"
+            class="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white transition-colors text-sm"
             :title="t('propertyPanel.selectKeycode')"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

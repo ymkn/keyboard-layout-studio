@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full rounded-lg border border-gray-700 bg-gray-900/70 p-3 min-w-0" :aria-label="groupName(preview.group)" :data-preview-option="preview.group.index">
+  <section class="w-full border border-gray-700 bg-gray-900/70 p-3 min-w-0" :aria-label="groupName(preview.group)" :data-preview-option="preview.group.index">
     <h3 class="font-semibold text-sm text-gray-200 mb-2 flex items-center gap-2">
       <span class="text-blue-300 text-xs">{{ preview.regions.map(region => region.id).join(' · ') }}</span>
       {{ groupName(preview.group) }}
@@ -10,7 +10,7 @@
         :disabled="!interactive"
         :aria-label="t('layoutOptions.useAsReference', { name: `${groupName(preview.group)} / ${choiceName(preview.group, choice)}` })"
         :aria-pressed="preview.selectedChoice === choice.index"
-        :class="['rounded border p-2 min-w-0 max-w-full text-left', preview.selectedChoice === choice.index ? 'border-blue-500 bg-blue-950/30' : 'border-gray-700 hover:border-gray-500']"
+        :class="['border p-2 min-w-0 max-w-full text-left', preview.selectedChoice === choice.index ? 'border-blue-500 bg-blue-950/30' : 'border-gray-700 hover:border-gray-500']"
         :data-preview-choice="`${preview.group.index}:${choice.index}`"
         @click="$emit('select', preview.group.index, choice.index)"
       >

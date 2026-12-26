@@ -10,7 +10,7 @@
         <div class="flex gap-2">
           <button
             @click="formatJson"
-            class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm transition-colors"
+            class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-sm transition-colors"
           >
             {{ t('common.format') }}
           </button>
@@ -18,7 +18,7 @@
             @click="resetToLayout"
             :disabled="!hasChanges"
             :class="[
-              'px-3 py-1 rounded text-sm transition-colors',
+              'px-3 py-1 text-sm transition-colors',
               hasChanges
                 ? 'bg-orange-600 hover:bg-orange-700 text-white'
                 : 'bg-gray-700 text-gray-500 cursor-not-allowed'
@@ -31,7 +31,7 @@
             @click="applyChanges"
             :disabled="!hasChanges"
             :class="[
-              'px-3 py-1 rounded text-sm transition-colors',
+              'px-3 py-1 text-sm transition-colors',
               hasChanges
                 ? 'bg-blue-600 hover:bg-blue-700 text-white'
                 : 'bg-gray-700 text-gray-500 cursor-not-allowed'
@@ -103,7 +103,7 @@
           <div class="px-4 pb-4">
             <button
               @click="triggerKLEImport"
-              class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded font-medium transition-colors"
+              class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
             >
               {{ t('jsonEditor.importKLE') }}
             </button>
@@ -120,19 +120,19 @@
             <div class="space-y-3">
               <button
                 @click="handleExportQMK"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded font-medium transition-colors"
+                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportQMK') }}
               </button>
               <button
                 @click="handleExportVial"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded font-medium transition-colors"
+                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportVial') }}
               </button>
               <button
                 @click="handleExportKeymapC"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded font-medium transition-colors"
+                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportKeymapC') }}
               </button>
@@ -371,23 +371,5 @@ function handleExportKeymapC() {
 textarea {
   tab-size: 2;
   -moz-tab-size: 2;
-}
-
-textarea::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-textarea::-webkit-scrollbar-track {
-  background: #1f2937;
-}
-
-textarea::-webkit-scrollbar-thumb {
-  background: #4b5563;
-  border-radius: 4px;
-}
-
-textarea::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
 }
 </style>

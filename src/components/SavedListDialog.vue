@@ -1,6 +1,6 @@
 <template>
   <div v-if="show" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
+    <div class="bg-gray-800 shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
       <div class="p-6 border-b border-gray-700">
         <h2 class="text-xl font-bold text-white">{{ t('dialogs.openLayout.title') }}</h2>
       </div>
@@ -18,7 +18,7 @@
         >
           <i class="fa-solid fa-hard-drive mr-2"></i>
           {{ t('dialogs.openLayout.tabLocal') }}
-          <span class="ml-2 px-2 py-0.5 bg-gray-600 rounded text-xs">{{ localItems.length }}</span>
+          <span class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ localItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'gist'"
@@ -31,7 +31,7 @@
         >
           <i class="fa-brands fa-github mr-2"></i>
           {{ t('dialogs.openLayout.tabGist') }}
-          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 bg-gray-600 rounded text-xs">{{ gistItems.length }}</span>
+          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ gistItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'preset'"
@@ -44,7 +44,7 @@
         >
           <i class="fa-solid fa-shapes mr-2"></i>
           {{ t('dialogs.openLayout.tabPreset') }}
-          <span class="ml-2 px-2 py-0.5 bg-gray-600 rounded text-xs">{{ presets.length }}</span>
+          <span class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ presets.length }}</span>
         </button>
       </div>
 
@@ -60,7 +60,7 @@
               v-for="preset in presets"
               :key="preset.id"
               @click="$emit('select-preset', preset)"
-              class="bg-gray-700 rounded p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+              class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
             >
               <div class="flex items-start">
                 <div class="flex-1 min-w-0">
@@ -70,7 +70,7 @@
                   </p>
                 </div>
                 <div class="ml-4 flex-shrink-0">
-                  <span class="px-2 py-1 bg-blue-600 text-white rounded text-xs">
+                  <span class="px-2 py-1 bg-blue-600 text-white text-xs">
                     <i class="fa-solid fa-shapes mr-1"></i>
                     {{ t('dialogs.openLayout.template') }}
                   </span>
@@ -95,7 +95,7 @@
               v-for="item in localItems"
               :key="item.id"
               @click="$emit('select', item)"
-              class="bg-gray-700 rounded p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+              class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
             >
               <div class="flex items-start justify-between">
                 <div class="flex-1 min-w-0">
@@ -110,7 +110,7 @@
                 <div class="flex gap-2 ml-4">
                   <button
                     @click.stop="$emit('delete', item)"
-                    class="px-3 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+                    class="px-3 py-2 bg-red-600 text-white hover:bg-red-700 transition-colors"
                     :title="t('common.delete')"
                   >
                     <i class="fa-solid fa-trash-can"></i>
@@ -138,7 +138,7 @@
             </div>
             <button
               @click="$emit('login')"
-              class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors"
+              class="px-4 py-2 bg-gray-600 text-white hover:bg-gray-700 transition-colors"
             >
               <i class="fa-brands fa-github mr-2"></i>
               {{ t('header.loginWithGitHub') }}
@@ -163,7 +163,7 @@
                 v-for="item in gistItems"
                 :key="item.id + (item.gistFileKey || '')"
                 @click="$emit('select', item)"
-                class="bg-gray-700 rounded p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+                class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
               >
                 <div class="flex items-start justify-between">
                   <div class="flex-1 min-w-0">
@@ -178,7 +178,7 @@
                   <div class="flex gap-2 ml-4">
                     <button
                       @click.stop="$emit('delete', item)"
-                      class="px-3 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+                      class="px-3 py-2 bg-red-600 text-white hover:bg-red-700 transition-colors"
                       :title="t('common.delete')"
                     >
                       <i class="fa-solid fa-trash-can"></i>
@@ -194,7 +194,7 @@
       <div class="p-6 border-t border-gray-700 flex justify-end">
         <button
           @click="$emit('cancel')"
-          class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors"
+          class="px-4 py-2 bg-gray-600 text-white hover:bg-gray-700 transition-colors"
         >
           {{ t('common.cancel') }}
         </button>

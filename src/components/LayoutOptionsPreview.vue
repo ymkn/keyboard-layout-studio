@@ -1,7 +1,7 @@
 <template>
   <div class="comparison p-4 bg-gray-900" :aria-label="t('layoutOptions.comparePreview')" data-layout-comparison>
     <div class="comparison-layout">
-      <figure class="reference min-w-0 rounded-lg border border-gray-700 p-3 bg-gray-900 self-center" data-reference-layout>
+      <figure class="reference min-w-0 border border-gray-700 p-3 bg-gray-900 self-center" data-reference-layout>
         <figcaption class="text-sm font-semibold text-white text-center mb-3">{{ t('layoutOptions.referenceLayout') }}</figcaption>
         <KeyboardPreviewSvg :keys="comparison.referenceKeys" :bounds="comparison.referenceBounds" :markers="markers" :label="t('layoutOptions.referenceLayout')" />
         <p v-if="comparison.referenceKeys.length === 0" class="text-xs text-gray-500 text-center py-2">{{ t('layoutOptions.noKeys') }}</p>

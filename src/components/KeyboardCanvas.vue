@@ -5,7 +5,7 @@
       <button
         @click="store.addKey()"
         :disabled="editorStore.layoutOptionPreview"
-        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded transition-colors text-sm disabled:opacity-40"
+        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white transition-colors text-sm disabled:opacity-40"
       >
         <i class="fa-solid fa-plus"></i> {{ t('common.addKey') }}
       </button>
@@ -13,7 +13,7 @@
         @click="store.copySelectedKeys()"
         :disabled="store.selectedKeyIds.length === 0"
         :class="[
-          'px-4 py-2 rounded transition-colors text-sm',
+          'px-4 py-2 transition-colors text-sm',
           store.selectedKeyIds.length > 0
             ? 'bg-gray-600 hover:bg-gray-700 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -26,7 +26,7 @@
         @click="store.pasteKeys()"
         :disabled="store.copiedKeys.length === 0"
         :class="[
-          'px-4 py-2 rounded transition-colors text-sm',
+          'px-4 py-2 transition-colors text-sm',
           store.copiedKeys.length > 0
             ? 'bg-gray-600 hover:bg-gray-700 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -39,7 +39,7 @@
         @click="store.deleteSelectedKeys()"
         :disabled="store.selectedKeyIds.length === 0"
         :class="[
-          'px-4 py-2 rounded transition-colors text-sm',
+          'px-4 py-2 transition-colors text-sm',
           store.selectedKeyIds.length > 0
             ? 'bg-red-600 hover:bg-red-700 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -55,7 +55,7 @@
         @click="store.undo()"
         :disabled="!store.canUndo || editorStore.layoutOptionPreview"
         :class="[
-          'px-4 py-2 rounded transition-colors text-sm',
+          'px-4 py-2 transition-colors text-sm',
           store.canUndo
             ? 'bg-gray-600 hover:bg-gray-700 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -68,7 +68,7 @@
         @click="store.redo()"
         :disabled="!store.canRedo || editorStore.layoutOptionPreview"
         :class="[
-          'px-4 py-2 rounded transition-colors text-sm',
+          'px-4 py-2 transition-colors text-sm',
           store.canRedo
             ? 'bg-gray-600 hover:bg-gray-700 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -84,18 +84,18 @@
       <!-- 撮影モードボタン -->
       <button
         @click="showScreenshotDialog = true"
-        class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors text-sm"
+        class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white transition-colors text-sm"
         :title="t('canvas.screenshotMode')"
       >
         <i class="fa-solid fa-camera"></i>
       </button>
 
       <!-- 表示モード切り替え -->
-      <div class="flex gap-1 bg-gray-700 rounded p-1">
+      <div class="flex gap-1 bg-gray-700 p-1">
         <button
           @click="store.toggleDisplayMode()"
           :class="[
-            'px-3 py-1 rounded text-sm transition-colors',
+            'px-3 py-1 text-sm transition-colors',
             store.displayMode === 'legend'
               ? 'bg-blue-600 text-white'
               : 'bg-transparent text-gray-300 hover:text-white'
@@ -106,7 +106,7 @@
         <button
           @click="store.toggleDisplayMode()"
           :class="[
-            'px-3 py-1 rounded text-sm transition-colors',
+            'px-3 py-1 text-sm transition-colors',
             store.displayMode === 'matrix'
               ? 'bg-blue-600 text-white'
               : 'bg-transparent text-gray-300 hover:text-white'
@@ -128,7 +128,7 @@
           :key="layer - 1"
           @click="store.setCurrentLayer(layer - 1)"
           :class="[
-            'px-3 py-1 rounded text-sm transition-colors',
+            'px-3 py-1 text-sm transition-colors',
             store.currentLayer === layer - 1
               ? 'bg-blue-600 text-white'
               : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
@@ -146,7 +146,7 @@
         @click="handleDecrementLayer"
         :disabled="store.layout.layerCount <= 1 || editorStore.layoutOptionPreview"
         :class="[
-          'px-3 py-1 rounded text-sm font-semibold transition-colors',
+          'px-3 py-1 text-sm font-semibold transition-colors',
           store.layout.layerCount > 1
             ? 'bg-red-600 text-white hover:bg-red-700'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -159,7 +159,7 @@
         @click="store.incrementLayerCount()"
         :disabled="store.layout.layerCount >= 16 || editorStore.layoutOptionPreview"
         :class="[
-          'px-3 py-1 rounded text-sm font-semibold transition-colors',
+          'px-3 py-1 text-sm font-semibold transition-colors',
           store.layout.layerCount < 16
             ? 'bg-green-600 text-white hover:bg-green-700'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
@@ -178,7 +178,7 @@
     <div
       v-else
       ref="containerRef"
-      class="flex-1 bg-gray-900 overflow-auto p-4 border border-gray-700 rounded-lg m-4"
+      class="flex-1 bg-gray-900 overflow-auto p-4 border border-gray-700 m-4"
       tabindex="0"
     >
       <svg

@@ -1,7 +1,7 @@
 <template>
   <details class="text-xs" :aria-label="t('layoutOptions.settings')">
     <summary class="cursor-pointer text-gray-400 hover:text-white py-1">{{ t('layoutOptions.settings') }}</summary>
-    <div class="space-y-2 border border-gray-700 rounded p-2 mt-1">
+    <div class="space-y-2 border border-gray-700 p-2 mt-1">
       <label class="block text-gray-400">
         {{ t('layoutOptions.groupName') }}
         <input :value="name" @change="renameGroup" class="field mt-1" :aria-label="t('layoutOptions.groupName')" />
@@ -73,5 +73,5 @@ function removeGroup() {
 </script>
 
 <style scoped>
-.field { @apply w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600; }
+.field { @apply w-full px-2 py-1 bg-gray-700 text-white border border-gray-600; }
 </style>

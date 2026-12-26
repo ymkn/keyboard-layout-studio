@@ -2,7 +2,7 @@
   <div class="border-b border-gray-700 pb-4 mb-4" v-if="editorStore.selectedKeyIds.length > 0 && editorStore.layoutOptionGroups.length > 0">
     <label class="text-sm font-semibold text-gray-300 block">
       {{ t('layoutOptions.membership') }}
-      <select :value="destination" @change="changeDestination" :aria-label="t('layoutOptions.membership')" class="w-full mt-2 px-2 py-1.5 bg-gray-700 text-white rounded border border-gray-600 text-sm">
+      <select :value="destination" @change="changeDestination" :aria-label="t('layoutOptions.membership')" class="w-full mt-2 px-2 py-1.5 bg-gray-700 text-white border border-gray-600 text-sm">
         <option value="common">{{ t('layoutOptions.common') }}</option>
         <optgroup v-for="group in editorStore.layoutOptionGroups" :key="group.index" :label="groupName(group)">
           <option v-for="choice in group.choices" :key="choice.index" :value="`${group.index}:${choice.index}`">{{ choiceName(group, choice) }}</option>
@@ -51,5 +51,5 @@ function apply(duplicate: boolean) {
 </script>
 
 <style scoped>
-.action { @apply flex-1 text-xs text-white px-2 py-2 rounded; }
+.action { @apply flex-1 text-xs text-white px-2 py-2; }
 </style>

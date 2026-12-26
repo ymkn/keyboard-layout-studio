@@ -15,7 +15,7 @@
       <ul
         v-if="showSuggestions && suggestions.length > 0"
         ref="listEl"
-        class="fixed z-[9999] max-h-60 overflow-y-auto bg-gray-800 border border-gray-600 rounded shadow-lg"
+        class="fixed z-[9999] max-h-60 overflow-y-auto bg-gray-800 border border-gray-600 shadow-lg"
         :style="floatStyle"
       >
         <li

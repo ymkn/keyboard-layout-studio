@@ -6,7 +6,7 @@
   >
     <div class="flex flex-col max-w-[95vw] max-h-[95vh]">
       <!-- ヘッダー -->
-      <div class="flex items-center justify-between bg-gray-800 px-4 py-3 rounded-t-lg">
+      <div class="flex items-center justify-between bg-gray-800 px-4 py-3">
         <span class="text-white font-medium">{{ t('dialogs.screenshot.title') }}</span>
         <div class="flex items-center gap-4">
           <!-- タイトル表示トグル -->
@@ -14,7 +14,7 @@
             <input
               type="checkbox"
               v-model="showTitle"
-              class="w-4 h-4 rounded bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-500 focus:ring-offset-gray-800"
+              class="w-4 h-4 bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-500 focus:ring-offset-gray-800"
             />
             <span class="text-sm text-gray-300">{{ t('dialogs.screenshot.showTitle') }}</span>
           </label>

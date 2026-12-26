@@ -10,7 +10,7 @@
           min="0"
           :max="axis === 'x' ? APP_CONFIG.MAX_KEY_X : APP_CONFIG.MAX_KEY_Y"
           :step="APP_CONFIG.MOVE_STEP"
-          class="mt-1 w-full px-2 py-1 bg-gray-700 text-white rounded border border-gray-600 text-sm"
+          class="mt-1 w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
           @change="updateCoordinate(axis, $event)"
           @keydown.enter="blurInput"
         />

@@ -4,12 +4,12 @@
       v-if="auth.avatarUrl"
       :src="auth.avatarUrl"
       :alt="auth.username"
-      class="w-6 h-6 rounded-full"
+      class="w-6 h-6"
     />
-    <span class="text-sm text-gray-300">{{ auth.username }}</span>
+    <span class="text-sm">{{ auth.username }}</span>
     <button
       @click="$emit('logout')"
-      class="text-gray-400 hover:text-white transition-colors"
+      class="opacity-80 hover:opacity-100 transition-colors"
       title="ログアウト"
     >
       <i class="fa-solid fa-right-from-bracket"></i>

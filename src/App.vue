@@ -1,11 +1,11 @@
 <template>
-  <div class="h-screen flex flex-col bg-gray-900">
-    <header class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
+  <div class="h-screen flex flex-col bg-background">
+    <header class="shell h-12 shrink-0 bg-background-inverse text-text-inverse px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
       <div class="flex items-center gap-3">
         <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain" />
         <button
           @click="showAboutDialog = true"
-          class="text-xs text-gray-400 hover:text-gray-300 transition-colors cursor-pointer"
+          class="text-xs opacity-80 hover:opacity-100 transition-colors cursor-pointer"
         >
           v{{ appVersion }}
         </button>
@@ -22,12 +22,12 @@
 
         <!-- キーボードレイアウト設定 -->
         <div class="flex items-center gap-2">
-          <label for="keyboard-layout" class="text-sm text-gray-300">{{ t('header.layoutType') }}</label>
+          <label for="keyboard-layout" class="text-xs">{{ t('header.layoutType') }}</label>
           <select
             id="keyboard-layout"
             :value="store.keyboardLayout"
             @change="handleLayoutChange($event)"
-            class="px-3 py-2 bg-gray-700 text-white rounded border border-gray-600 hover:bg-gray-600 transition-colors text-sm"
+            class="shell-select"
           >
             <option value="ANSI">ANSI</option>
             <option value="JIS">JIS</option>
@@ -36,13 +36,13 @@
 
         <button
           @click="showNewLayoutDialog = true"
-          class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+          class="shell-ghost"
         >
           <i class="fa-solid fa-file-circle-plus"></i> {{ t('common.newLayout') }}
         </button>
         <button
           @click="handleOpenLayout"
-          class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+          class="shell-ghost"
         >
           <i class="fa-solid fa-folder-open"></i> {{ t('common.open') }}
         </button>
@@ -50,18 +50,18 @@
         <div class="flex items-center">
           <button
             @click="handleSaveLayout"
-            class="px-4 py-2 bg-gray-600 text-white rounded-l hover:bg-gray-700 transition-colors text-sm font-semibold border-r border-gray-500"
+            class="px-4 h-8 bg-interactive text-text-on-color font-semibold border-r border-text-on-color"
           >
             <i class="fa-solid fa-floppy-disk"></i> {{ t('common.save') }}
           </button>
-          <div class="flex rounded-r overflow-hidden border border-gray-600 border-l-0">
+          <div class="flex">
             <button
               @click="store.setSaveDestination('local')"
               :class="[
-                'px-3 py-2 text-sm transition-colors',
+                'px-3 h-8 transition-colors',
                 store.saveDestination === 'local'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                  ? 'bg-interactive text-text-on-color'
+                  : 'shell-ghost'
               ]"
               :title="t('header.saveToLocal')"
             >
@@ -70,10 +70,10 @@
             <button
               @click="store.isLoggedIn ? store.setSaveDestination('gist') : (showGitHubLoginDialog = true)"
               :class="[
-                'px-3 py-2 text-sm transition-colors',
+                'px-3 h-8 transition-colors',
                 store.saveDestination === 'gist'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-700 text-gray-400 hover:bg-gray-600',
+                  ? 'bg-interactive text-text-on-color'
+                  : 'shell-ghost',
                 !store.isLoggedIn && 'opacity-60'
               ]"
               :title="store.isLoggedIn ? t('header.saveToGist') : t('header.pleaseLoginGitHub')"
@@ -84,7 +84,7 @@
         </div>
 
         <!-- GitHub関連 -->
-        <div class="border-l border-gray-600 pl-4 ml-2">
+        <div class="border-l border-border-strong-01 pl-4">
           <GitHubUserBadge
             v-if="store.isLoggedIn && store.githubAuth"
             :auth="store.githubAuth"
@@ -93,7 +93,7 @@
           <button
             v-else
             @click="showGitHubLoginDialog = true"
-            class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-sm font-semibold"
+            class="shell-ghost"
           >
             <i class="fa-brands fa-github"></i> {{ t('header.loginWithGitHub') }}
           </button>
@@ -103,16 +103,16 @@
 
     <div class="flex flex-1 overflow-hidden">
       <!-- メインエリア（タブ切り替え） -->
-      <main class="flex-1 flex flex-col overflow-hidden bg-gray-900">
+      <main class="flex-1 flex flex-col overflow-hidden bg-background">
         <!-- タブヘッダー -->
-        <div class="flex gap-1 px-4 pt-4 bg-gray-900">
+        <div class="flex px-4 bg-background border-b border-border-subtle-00">
           <button
             @click="activeTab = 'layout'"
             :class="[
-              'px-4 py-2 rounded-t transition-colors',
+              'px-4 py-2 border-b-2 transition-colors',
               activeTab === 'layout'
-                ? 'bg-gray-800 text-white font-semibold'
-                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                ? 'border-border-interactive text-text-primary font-semibold'
+                : 'border-transparent text-text-secondary hover:bg-layer-01'
             ]"
           >
             {{ t('tabs.layout') }}
@@ -120,10 +120,10 @@
           <button
             @click="switchToJsonTab"
             :class="[
-              'px-4 py-2 rounded-t transition-colors',
+              'px-4 py-2 border-b-2 transition-colors',
               activeTab === 'json'
-                ? 'bg-gray-800 text-white font-semibold'
-                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                ? 'border-border-interactive text-text-primary font-semibold'
+                : 'border-transparent text-text-secondary hover:bg-layer-01'
             ]"
           >
             {{ t('tabs.json') }}
@@ -210,7 +210,7 @@
     <div
       v-if="toast.isVisible.value"
       :class="[
-        'fixed top-20 right-4 text-white px-6 py-3 rounded shadow-lg z-50',
+        'fixed top-20 right-4 text-white px-6 py-3 shadow-lg z-50',
         toast.type.value === 'success' ? 'bg-green-600' : 'bg-red-600'
       ]"
     >
