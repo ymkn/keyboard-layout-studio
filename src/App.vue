@@ -1,11 +1,11 @@
 <template>
   <div class="h-screen flex flex-col bg-background">
-    <header class="shell h-12 shrink-0 bg-background-inverse text-text-inverse px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+    <header class="h-12 shrink-0 bg-background text-text-primary border-b border-border-subtle-00 px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
       <div class="flex shrink-0 items-center gap-3">
         <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain bg-dark-surface" />
         <button
           @click="showAboutDialog = true"
-          class="text-xs opacity-80 hover:opacity-100 transition-colors cursor-pointer"
+          class="text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
         >
           v{{ appVersion }}
         </button>
@@ -13,7 +13,7 @@
 
       <!-- 右側ボタングループ -->
       <div class="flex items-center gap-4">
-        <button type="button" class="p-2" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
+        <button type="button" class="p-2 text-icon-primary hover:bg-layer-01" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
           <Sun v-if="theme === 'g100'" :size="20" aria-hidden="true" />
           <Moon v-else :size="20" aria-hidden="true" />
         </button>
@@ -50,7 +50,7 @@
         <div class="flex items-center">
           <button
             @click="handleSaveLayout"
-            class="px-4 h-8 bg-interactive text-text-on-color font-semibold border-r border-text-on-color"
+            class="px-4 h-8 bg-background-brand text-text-on-color font-semibold hover:brightness-90"
           >
             <Save :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.save') }}
           </button>
@@ -60,7 +60,7 @@
               :class="[
                 'px-3 h-8 transition-colors',
                 store.saveDestination === 'local'
-                  ? 'bg-interactive text-text-on-color'
+                  ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
                   : 'shell-ghost'
               ]"
               :title="t('header.saveToLocal')"
@@ -72,9 +72,9 @@
               :class="[
                 'px-3 h-8 transition-colors',
                 store.saveDestination === 'gist'
-                  ? 'bg-interactive text-text-on-color'
+                  ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
                   : 'shell-ghost',
-                !store.isLoggedIn && 'opacity-60'
+                !store.isLoggedIn && 'text-icon-secondary'
               ]"
               :title="store.isLoggedIn ? t('header.saveToGist') : t('header.pleaseLoginGitHub')"
             >

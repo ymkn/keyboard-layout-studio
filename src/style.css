@@ -153,11 +153,15 @@ body {
   }
 
   .shell-ghost, .shell-select {
-    @apply h-8 px-3 border border-border-strong-01 bg-transparent text-inherit;
+    @apply h-8 px-3 border border-border-strong-01 text-text-primary;
+  }
+
+  .shell-select {
+    @apply bg-field-01;
   }
 
   .shell-ghost:hover, .shell-select:hover {
-    @apply border-current;
+    @apply border-current bg-layer-accent-01;
   }
 
   .shell-select option {
@@ -174,13 +178,9 @@ button, select, textarea, input {
   outline-offset: -2px;
 }
 
-.shell :focus-visible {
-  outline-color: var(--text-inverse);
-}
-
 .shell-select:focus {
   border-color: var(--border-interactive);
-  outline: 2px solid var(--text-inverse);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
