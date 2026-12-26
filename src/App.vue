@@ -13,6 +13,10 @@
 
       <!-- 右側ボタングループ -->
       <div class="flex items-center gap-4">
+        <button type="button" class="p-2" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
+          <Sun v-if="theme === 'g100'" :size="20" aria-hidden="true" />
+          <Moon v-else :size="20" aria-hidden="true" />
+        </button>
         <!-- 言語切り替え -->
         <LanguageSelector />
 
@@ -216,7 +220,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { Moon, Sun } from 'lucide-vue-next'
+import { computed, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import KeyboardCanvas from './components/KeyboardCanvas.vue'
 import EditorSidebar from './components/EditorSidebar.vue'
@@ -242,6 +247,25 @@ const { t } = useI18n()
 
 // アプリケーションバージョン（package.jsonから自動取得）
 const appVersion = __APP_VERSION__
+
+const theme = ref<'g100' | 'white'>('g100')
+try {
+  if (localStorage.getItem(STORAGE_KEYS.THEME) === 'white') theme.value = 'white'
+} catch {
+  // ストレージを利用できない環境では既定のテーマを使う
+}
+document.documentElement.dataset.theme = theme.value
+const themeLabel = computed(() => t(theme.value === 'g100' ? 'header.useWhite' : 'header.useDark'))
+
+function toggleTheme() {
+  theme.value = theme.value === 'g100' ? 'white' : 'g100'
+  document.documentElement.dataset.theme = theme.value
+  try {
+    localStorage.setItem(STORAGE_KEYS.THEME, theme.value)
+  } catch {
+    // 保存できない場合も表示は切り替える
+  }
+}
 
 const store = useKeyboardStore()
 const editorStore = useEditorStore()

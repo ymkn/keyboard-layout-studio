@@ -22,6 +22,8 @@ export const STORAGE_KEYS = {
 
   /** 言語設定（LocalStorage） */
   LOCALE: 'kls-locale',
+
+  THEME: 'kls-theme',
 } as const
 
 export type StorageKeys = typeof STORAGE_KEYS

@@ -3,26 +3,120 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --font-sans: "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, "Noto Sans Mono", monospace;
+  --spacing-01: 0.125rem;
+  --spacing-02: 0.25rem;
+  --spacing-03: 0.5rem;
+  --spacing-04: 0.75rem;
+  --spacing-05: 1rem;
+  --spacing-06: 1.5rem;
+  --spacing-07: 2rem;
+  --spacing-08: 2.5rem;
+  --spacing-09: 3rem;
+  --spacing-10: 4rem;
+  --spacing-11: 5rem;
+  --spacing-12: 6rem;
+  --spacing-13: 10rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--background);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+:root, html[data-theme="g100"] {
+  color-scheme: dark;
+  --background: #161616;
+  --background-brand: #0f62fe;
+  --background-inverse: #f4f4f4;
+  --layer-01: #262626;
+  --layer-02: #393939;
+  --layer-03: #525252;
+  --layer-accent-01: #393939;
+  --layer-accent-02: #525252;
+  --layer-accent-03: #6f6f6f;
+  --field-01: #262626;
+  --field-02: #393939;
+  --field-03: #525252;
+  --border-subtle-00: #393939;
+  --border-subtle-01: #525252;
+  --border-subtle-02: #6f6f6f;
+  --border-subtle-03: #6f6f6f;
+  --border-strong-01: #6f6f6f;
+  --border-strong-02: #8d8d8d;
+  --border-strong-03: #a8a8a8;
+  --border-interactive: #4589ff;
+  --text-primary: #f4f4f4;
+  --text-secondary: #c6c6c6;
+  --text-helper: #a8a8a8;
+  --text-placeholder: rgba(244,244,244,0.4);
+  --text-disabled: rgba(244,244,244,0.25);
+  --text-error: #ffb3b8;
+  --text-on-color: #ffffff;
+  --text-inverse: #161616;
+  --link-primary: #78a9ff;
+  --link-primary-hover: #a6c8ff;
+  --icon-primary: #f4f4f4;
+  --icon-secondary: #c6c6c6;
+  --support-error: #fa4d56;
+  --support-success: #42be65;
+  --support-warning: #f1c21b;
+  --support-info: #4589ff;
+  --focus: #ffffff;
+  --interactive: #4589ff;
+  --overlay: rgba(0,0,0,0.6);
+  --highlight: #001d6c;
+}
+
+html[data-theme="white"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-brand: #0f62fe;
+  --background-inverse: #393939;
+  --layer-01: #f4f4f4;
+  --layer-02: #ffffff;
+  --layer-03: #f4f4f4;
+  --layer-accent-01: #e0e0e0;
+  --layer-accent-02: #e0e0e0;
+  --layer-accent-03: #e0e0e0;
+  --field-01: #f4f4f4;
+  --field-02: #ffffff;
+  --field-03: #f4f4f4;
+  --border-subtle-00: #e0e0e0;
+  --border-subtle-01: #c6c6c6;
+  --border-subtle-02: #e0e0e0;
+  --border-subtle-03: #c6c6c6;
+  --border-strong-01: #8d8d8d;
+  --border-strong-02: #8d8d8d;
+  --border-strong-03: #8d8d8d;
+  --border-interactive: #0f62fe;
+  --text-primary: #161616;
+  --text-secondary: #525252;
+  --text-helper: #6f6f6f;
+  --text-placeholder: rgba(22,22,22,0.4);
+  --text-disabled: rgba(22,22,22,0.25);
+  --text-error: #da1e28;
+  --text-on-color: #ffffff;
+  --text-inverse: #ffffff;
+  --link-primary: #0f62fe;
+  --link-primary-hover: #0043ce;
+  --icon-primary: #161616;
+  --icon-secondary: #525252;
+  --support-error: #da1e28;
+  --support-success: #24a148;
+  --support-warning: #f1c21b;
+  --support-info: #0043ce;
+  --focus: #0f62fe;
+  --interactive: #0f62fe;
+  --overlay: rgba(0,0,0,0.6);
+  --highlight: #d0e2ff;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
-  min-height: 100vh;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.16px;
 }
 
 #app {
@@ -30,29 +124,7 @@ body {
   height: 100vh;
 }
 
-/* カスタムスクロールバー（ダークテーマ） */
-/* Webkit系ブラウザ（Chrome, Edge, Safari） */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1f2937; /* gray-800 */
-}
-
-::-webkit-scrollbar-thumb {
-  background: #4b5563; /* gray-600 */
-  border-radius: 6px;
-  border: 2px solid #1f2937; /* gray-800 */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6b7280; /* gray-500 */
-}
-
-/* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #4b5563 #1f2937; /* thumb track */
+  scrollbar-color: var(--border-strong-01) var(--layer-01);
 }
