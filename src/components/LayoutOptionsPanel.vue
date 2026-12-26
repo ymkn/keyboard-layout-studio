@@ -1,12 +1,12 @@
 <template>
   <section class="p-4 border-b border-border-subtle-01" :aria-label="t('layoutOptions.title')">
     <h2 class="sr-only">{{ t('layoutOptions.title') }} (Vial)</h2>
-    <div class="flex bg-background p-1 my-3 gap-1">
+    <div class="flex rounded-md bg-background p-1 my-3 gap-1">
       <button type="button" @click="editorStore.setLayoutOptionPreview(false)" :aria-pressed="!editorStore.layoutOptionPreview" :class="['mode', !editorStore.layoutOptionPreview && 'btn-primary']">{{ t('layoutOptions.editMode') }}</button>
       <button type="button" @click="editorStore.setLayoutOptionPreview(true)" :aria-pressed="editorStore.layoutOptionPreview" :class="['mode', editorStore.layoutOptionPreview && 'btn-primary']">{{ t('layoutOptions.previewMode') }}</button>
     </div>
     <div v-if="editorStore.layoutOptionPreview" class="flex justify-end mb-3">
-      <div role="group" :aria-label="t('layoutOptions.previewDisplay')" class="inline-flex gap-0.5 border border-border-subtle-01 bg-layer-01 p-0.5">
+      <div role="group" :aria-label="t('layoutOptions.previewDisplay')" class="inline-flex gap-0.5 rounded-md border border-border-subtle-01 bg-layer-01 p-0.5">
         <button type="button" @click="editorStore.setLayoutOptionPreviewMode('single')" :aria-label="t('layoutOptions.singlePreview')" :title="t('layoutOptions.singlePreview')" :aria-pressed="editorStore.layoutOptionPreviewMode === 'single'" :class="['submode', editorStore.layoutOptionPreviewMode === 'single' ? 'bg-layer-accent-02 text-text-primary' : 'text-text-secondary hover:text-text-primary']">{{ t('layoutOptions.singlePreviewShort') }}</button>
         <button type="button" @click="editorStore.setLayoutOptionPreviewMode('compare')" :aria-label="t('layoutOptions.comparePreview')" :title="t('layoutOptions.comparePreview')" :aria-pressed="editorStore.layoutOptionPreviewMode === 'compare'" :class="['submode', editorStore.layoutOptionPreviewMode === 'compare' ? 'bg-layer-accent-02 text-text-primary' : 'text-text-secondary hover:text-text-primary']">{{ t('layoutOptions.comparePreviewShort') }}</button>
       </div>
@@ -20,7 +20,7 @@
         <span class="text-text-helper text-xs px-1">{{ keyCount(null) }}</span>
         <span v-if="isActive(null) && !editorStore.layoutOptionPreview" class="text-xs text-link-primary">{{ t('layoutOptions.editing') }}</span>
       </div>
-      <div v-for="group in editorStore.layoutOptionGroups" :key="group.index" class="border border-border-subtle-01 p-2">
+      <div v-for="group in editorStore.layoutOptionGroups" :key="group.index" class="rounded-md border border-border-subtle-01 p-2">
         <h3 class="text-sm font-semibold text-text-primary mb-1 truncate"><Folder :size="16" class="inline-block text-text-helper mr-2" aria-hidden="true" />{{ groupName(group) }}</h3>
         <p v-if="!group.defined" class="text-xs text-text-primary border-l-4 border-support-warning pl-2 mb-1">{{ t('layoutOptions.undefined') }}</p>
         <div v-for="choice in group.choices" :key="choice.index" :class="['layer-row ml-2', isActive(option(group.index, choice.index)) && !editorStore.layoutOptionPreview && 'active']">
@@ -37,7 +37,7 @@
     </div>
 
     <template v-if="!editorStore.layoutOptionPreview">
-      <p class="text-xs text-text-primary bg-highlight p-2 mt-3 break-words">{{ t('layoutOptions.addTarget', { name: targetName(editorStore.activeLayoutOption) }) }}</p>
+      <p class="text-xs text-text-primary bg-highlight rounded-sm p-2 mt-3 break-words">{{ t('layoutOptions.addTarget', { name: targetName(editorStore.activeLayoutOption) }) }}</p>
       <form @submit.prevent="addGroup" class="mt-3 space-y-2">
         <label class="block text-xs text-text-secondary">{{ t('layoutOptions.newGroup') }}
           <input v-model="newGroupName" :placeholder="t('layoutOptions.groupExample')" class="control field mt-1" :aria-label="t('layoutOptions.newGroup')" />
@@ -108,7 +108,7 @@ function addGroup() {
 <style scoped>
 .mode { @apply flex-1 text-xs py-2 transition-colors; }
 .submode { @apply text-xs whitespace-nowrap px-2 py-1 transition-colors; }
-.layer-row { @apply flex items-center gap-1 px-1 text-sm text-text-secondary; }
+.layer-row { @apply rounded-sm flex items-center gap-1 px-1 text-sm text-text-secondary; }
 .active { @apply bg-highlight ring-1 ring-border-interactive text-text-primary; }
 .eye { @apply w-7 shrink-0 text-text-secondary hover:text-link-primary-hover; }
 .field { @apply w-full px-2 py-2 text-xs; }

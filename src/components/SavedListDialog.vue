@@ -1,6 +1,6 @@
 <template>
   <div v-if="show" class="fixed inset-0 bg-overlay flex items-center justify-center z-50">
-    <div class="bg-layer-02 max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
+    <div class="rounded-lg bg-layer-02 max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
       <div class="p-6 border-b border-border-subtle-02">
         <h2 class="text-xl font-bold text-text-primary">{{ t('dialogs.openLayout.title') }}</h2>
       </div>
@@ -10,7 +10,7 @@
         <button
           @click="activeTab = 'local'"
           :class="[
-            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 rounded-none px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'local'
               ? 'text-text-primary border-b-2 border-border-interactive'
               : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
@@ -18,12 +18,12 @@
         >
           <HardDrive :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabLocal') }}
-          <span class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ localItems.length }}</span>
+          <span class="ml-2 px-2 py-0.5 rounded-sm bg-layer-accent-02 text-text-primary text-xs">{{ localItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'gist'"
           :class="[
-            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 rounded-none px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'gist'
               ? 'text-text-primary border-b-2 border-border-interactive'
               : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
@@ -31,12 +31,12 @@
         >
           <Github :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabGist') }}
-          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ gistItems.length }}</span>
+          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 rounded-sm bg-layer-accent-02 text-text-primary text-xs">{{ gistItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'preset'"
           :class="[
-            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 rounded-none px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'preset'
               ? 'text-text-primary border-b-2 border-border-interactive'
               : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
@@ -44,7 +44,7 @@
         >
           <Shapes :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabPreset') }}
-          <span class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ presets.length }}</span>
+          <span class="ml-2 px-2 py-0.5 rounded-sm bg-layer-accent-02 text-text-primary text-xs">{{ presets.length }}</span>
         </button>
       </div>
 
@@ -60,7 +60,7 @@
               v-for="preset in presets"
               :key="preset.id"
               @click="$emit('select-preset', preset)"
-              class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
+              class="rounded-md border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
             >
               <div class="flex items-center">
                 <div class="flex-1 min-w-0">
@@ -70,7 +70,7 @@
                   </p>
                 </div>
                 <div class="ml-4 flex-shrink-0">
-                  <span class="px-2 py-1 bg-layer-accent-02 text-text-primary text-xs">
+                  <span class="px-2 py-1 rounded-sm bg-layer-accent-02 text-text-primary text-xs">
                     <Shapes :size="16" class="inline-block mr-1" aria-hidden="true" />
                     {{ t('dialogs.openLayout.template') }}
                   </span>
@@ -95,7 +95,7 @@
               v-for="item in localItems"
               :key="item.id"
               @click="$emit('select', item)"
-              class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
+              class="rounded-md border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
             >
               <div class="flex items-center justify-between">
                 <div class="flex-1 min-w-0">
@@ -163,7 +163,7 @@
                 v-for="item in gistItems"
                 :key="item.id + (item.gistFileKey || '')"
                 @click="$emit('select', item)"
-                class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
+                class="rounded-md border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
               >
                 <div class="flex items-center justify-between">
                   <div class="flex-1 min-w-0">

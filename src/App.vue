@@ -50,7 +50,7 @@
         <div class="flex items-center">
           <button
             @click="handleSaveLayout"
-            class="px-4 h-8 bg-background-brand text-text-on-color font-semibold hover:brightness-90"
+            class="px-4 h-8 rounded-r-none bg-background-brand text-text-on-color font-semibold hover:brightness-90"
           >
             <Save :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.save') }}
           </button>
@@ -58,7 +58,7 @@
             <button
               @click="store.setSaveDestination('local')"
               :class="[
-                'px-3 h-8 transition-colors',
+                'px-3 h-8 rounded-none transition-colors',
                 store.saveDestination === 'local'
                   ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
                   : 'shell-ghost'
@@ -70,7 +70,7 @@
             <button
               @click="store.isLoggedIn ? store.setSaveDestination('gist') : (showGitHubLoginDialog = true)"
               :class="[
-                'px-3 h-8 transition-colors',
+                'px-3 h-8 rounded-l-none transition-colors',
                 store.saveDestination === 'gist'
                   ? 'bg-layer-accent-01 text-icon-primary border-b-2 border-current'
                   : 'shell-ghost',
@@ -109,7 +109,7 @@
           <button
             @click="activeTab = 'layout'"
             :class="[
-              'px-4 py-2 border-b-2 transition-colors',
+              'px-4 py-2 rounded-none border-b-2 transition-colors',
               activeTab === 'layout'
                 ? 'border-border-interactive text-text-primary font-semibold'
                 : 'border-transparent text-text-secondary hover:bg-layer-01'
@@ -120,7 +120,7 @@
           <button
             @click="switchToJsonTab"
             :class="[
-              'px-4 py-2 border-b-2 transition-colors',
+              'px-4 py-2 rounded-none border-b-2 transition-colors',
               activeTab === 'json'
                 ? 'border-border-interactive text-text-primary font-semibold'
                 : 'border-transparent text-text-secondary hover:bg-layer-01'
@@ -211,7 +211,7 @@
     <div
       v-if="toast.isVisible.value"
       :class="[
-        'fixed top-20 right-4 bg-dark-surface text-text-on-color border-l-4 px-6 py-3 z-50',
+        'fixed rounded-lg top-20 right-4 bg-dark-surface text-text-on-color border-l-4 px-6 py-3 z-50',
         toast.type.value === 'success' ? 'border-support-success' : 'border-support-error'
       ]"
     >

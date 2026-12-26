@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --radius: 0.5rem;
   --font-sans: "Noto Sans JP", sans-serif;
   --font-mono: ui-monospace, "Noto Sans Mono", monospace;
   --spacing-01: 0.125rem;
@@ -170,7 +171,7 @@ body {
 }
 
 button, select, textarea, input {
-  border-radius: 0;
+  @apply rounded-md;
 }
 
 :focus-visible {

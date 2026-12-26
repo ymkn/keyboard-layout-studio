@@ -5,7 +5,7 @@
       class="fixed inset-0 bg-overlay flex items-center justify-center z-50"
       @click.self="close"
     >
-      <div class="bg-layer-02 w-full max-w-4xl max-h-[80vh] flex flex-col">
+      <div class="rounded-lg bg-layer-02 w-full max-w-4xl max-h-[80vh] flex flex-col">
         <!-- ヘッダー -->
         <div class="px-6 py-4 border-b border-border-subtle-02 flex items-center justify-between">
           <h2 class="text-xl font-bold text-text-primary">{{ t('dialogs.keycodePicker.title') }}</h2>
@@ -36,7 +36,7 @@
               :key="category.name"
               @click="activeTab = category.name"
               :class="[
-                'px-4 py-2 transition-colors whitespace-nowrap',
+                'px-4 py-2 rounded-none transition-colors whitespace-nowrap',
                 activeTab === category.name
                   ? 'border-b-2 border-border-interactive text-text-primary font-semibold'
                   : 'bg-layer-03 text-text-secondary hover:bg-layer-accent-02'

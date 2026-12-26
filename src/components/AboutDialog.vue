@@ -4,7 +4,7 @@
     class="fixed inset-0 bg-overlay flex items-center justify-center z-50"
     @click.self="$emit('cancel')"
   >
-    <div class="bg-layer-02 p-6 max-w-md w-full mx-4 border border-border-subtle-02">
+    <div class="rounded-lg bg-layer-02 p-6 max-w-md w-full mx-4 border border-border-subtle-02">
       <div class="flex flex-col items-center gap-4">
         <!-- ロゴ -->
         <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-24 max-w-full object-contain bg-dark-surface" />

@@ -6,6 +6,12 @@ export default {
   ],
   theme: {
     extend: {
+      borderRadius: {
+        sm: 'calc(var(--radius) - 4px)',
+        md: 'calc(var(--radius) - 2px)',
+        lg: 'var(--radius)',
+        xl: 'calc(var(--radius) + 4px)',
+      },
       fontFamily: { sans: ['var(--font-sans)'], mono: ['var(--font-mono)'] },
       colors: {
         'dark-surface': 'var(--dark-surface)',

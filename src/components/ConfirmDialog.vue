@@ -4,7 +4,7 @@
     class="fixed inset-0 flex items-center justify-center bg-overlay z-[60]"
     @click.self="onCancel"
   >
-    <div class="bg-layer-02 p-6 max-w-md w-full mx-4">
+    <div class="rounded-lg bg-layer-02 p-6 max-w-md w-full mx-4">
       <h2 class="text-xl font-bold text-text-primary mb-4">{{ title }}</h2>
       <p class="text-text-secondary mb-6">{{ message }}</p>
       <div class="flex gap-3 justify-end">

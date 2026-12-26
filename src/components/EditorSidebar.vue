@@ -61,7 +61,7 @@ function focusTab(tab: SidebarTabType) {
 </script>
 
 <style scoped>
-.tab { @apply text-sm font-medium py-3 px-2 border-b-2 whitespace-nowrap; }
+.tab { @apply rounded-none text-sm font-medium py-3 px-2 border-b-2 whitespace-nowrap; }
 .active { @apply text-text-primary border-border-interactive font-semibold; }
 .inactive { @apply text-text-secondary border-transparent hover:bg-layer-02; }
 </style>

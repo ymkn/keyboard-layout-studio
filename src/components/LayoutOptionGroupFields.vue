@@ -1,7 +1,7 @@
 <template>
   <details class="text-xs" :aria-label="t('layoutOptions.settings')">
     <summary class="cursor-pointer text-text-secondary hover:text-text-primary py-1">{{ t('layoutOptions.settings') }}</summary>
-    <div class="space-y-2 border border-border-subtle-01 p-2 mt-1">
+    <div class="space-y-2 rounded-md border border-border-subtle-01 p-2 mt-1">
       <label class="block text-text-secondary">
         {{ t('layoutOptions.groupName') }}
         <input :value="name" @change="renameGroup" class="control field mt-1" :aria-label="t('layoutOptions.groupName')" />

@@ -4,9 +4,9 @@
     class="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
     @click.self="$emit('close')"
   >
-    <div class="flex flex-col max-w-[95vw] max-h-[95vh]">
+    <div class="flex flex-col rounded-lg max-w-[95vw] max-h-[95vh]">
       <!-- ヘッダー -->
-      <div class="flex items-center justify-between bg-layer-02 px-4 py-3">
+      <div class="flex items-center justify-between rounded-t-lg bg-layer-02 px-4 py-3">
         <span class="text-text-primary font-medium">{{ t('dialogs.screenshot.title') }}</span>
         <div class="flex items-center gap-4">
           <!-- タイトル表示トグル -->
@@ -89,7 +89,7 @@
       </div>
 
       <!-- フッター -->
-      <div class="bg-layer-02 px-4 py-3 text-center text-sm text-text-secondary">
+      <div class="rounded-b-lg bg-layer-02 px-4 py-3 text-center text-sm text-text-secondary">
         {{ t('dialogs.screenshot.hint') }}
       </div>
     </div>

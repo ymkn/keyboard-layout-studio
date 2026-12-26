@@ -91,7 +91,7 @@
       </button>
 
       <!-- 表示モード切り替え -->
-      <div class="flex gap-1 bg-layer-02 p-1">
+      <div class="flex gap-1 rounded-md bg-layer-02 p-1">
         <button
           @click="store.toggleDisplayMode()"
           :class="[
@@ -178,7 +178,7 @@
     <div
       v-else
       ref="containerRef"
-      class="flex-1 bg-background overflow-auto p-4 border border-border-subtle-01 m-4"
+      class="flex-1 bg-background overflow-auto p-4 border border-border-subtle-01 rounded-md m-4"
       tabindex="0"
     >
       <svg

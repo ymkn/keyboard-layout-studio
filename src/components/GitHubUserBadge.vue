@@ -4,7 +4,7 @@
       v-if="auth.avatarUrl"
       :src="auth.avatarUrl"
       :alt="auth.username"
-      class="w-6 h-6"
+      class="w-6 h-6 rounded-full"
     />
     <span class="text-sm">{{ auth.username }}</span>
     <button

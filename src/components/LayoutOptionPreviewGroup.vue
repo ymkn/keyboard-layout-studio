@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full border border-border-subtle-01 bg-layer-01 p-3 min-w-0" :aria-label="groupName(preview.group)" :data-preview-option="preview.group.index">
+  <section class="w-full rounded-md border border-border-subtle-01 bg-layer-01 p-3 min-w-0" :aria-label="groupName(preview.group)" :data-preview-option="preview.group.index">
     <h3 class="font-semibold text-sm text-text-primary mb-2 flex items-center gap-2">
       <span class="text-link-primary text-xs">{{ preview.regions.map(region => region.id).join(' · ') }}</span>
       {{ groupName(preview.group) }}
