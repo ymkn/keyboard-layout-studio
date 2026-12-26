@@ -1,81 +1,81 @@
 <template>
   <div class="keyboard-canvas-container h-full flex flex-col">
-    <div class="flex flex-wrap gap-2 items-center bg-gray-800 px-4 py-3 border-b border-gray-700 [&_button]:whitespace-nowrap">
+    <div class="flex flex-wrap gap-2 items-center bg-layer-01 px-4 py-3 border-b border-border-subtle-01 [&_button]:whitespace-nowrap">
       <template v-if="!editorStore.layoutOptionPreview">
       <button
         @click="store.addKey()"
         :disabled="editorStore.layoutOptionPreview"
-        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white transition-colors text-sm disabled:opacity-40"
+        class="px-2 py-2 btn-primary transition-colors text-sm disabled:opacity-40"
       >
-        <i class="fa-solid fa-plus"></i> {{ t('common.addKey') }}
+        <Plus :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.addKey') }}
       </button>
       <button
         @click="store.copySelectedKeys()"
         :disabled="store.selectedKeyIds.length === 0"
         :class="[
-          'px-4 py-2 transition-colors text-sm',
+          'px-2 py-2 transition-colors text-sm',
           store.selectedKeyIds.length > 0
-            ? 'bg-gray-600 hover:bg-gray-700 text-white'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-tertiary'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         title="Ctrl+C"
       >
-        <i class="fa-solid fa-copy"></i> {{ t('common.copy') }}
+        <Copy :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.copy') }}
       </button>
       <button
         @click="store.pasteKeys()"
         :disabled="store.copiedKeys.length === 0"
         :class="[
-          'px-4 py-2 transition-colors text-sm',
+          'px-2 py-2 transition-colors text-sm',
           store.copiedKeys.length > 0
-            ? 'bg-gray-600 hover:bg-gray-700 text-white'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-tertiary'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         title="Ctrl+V"
       >
-        <i class="fa-solid fa-paste"></i> {{ t('common.paste') }}
+        <ClipboardPaste :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.paste') }}
       </button>
       <button
         @click="store.deleteSelectedKeys()"
         :disabled="store.selectedKeyIds.length === 0"
         :class="[
-          'px-4 py-2 transition-colors text-sm',
+          'px-2 py-2 transition-colors text-sm',
           store.selectedKeyIds.length > 0
-            ? 'bg-red-600 hover:bg-red-700 text-white'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-danger'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         title="Delete"
       >
-        <i class="fa-solid fa-trash"></i> {{ t('common.delete') }}
+        <Trash2 :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.delete') }}
       </button>
 
-      <div class="border-l border-gray-600 h-8 mx-2"></div>
+      <div class="border-l border-border-subtle-01 h-8 mx-2"></div>
 
       <button
         @click="store.undo()"
         :disabled="!store.canUndo || editorStore.layoutOptionPreview"
         :class="[
-          'px-4 py-2 transition-colors text-sm',
+          'px-2 py-2 transition-colors text-sm',
           store.canUndo
-            ? 'bg-gray-600 hover:bg-gray-700 text-white'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-tertiary'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         title="Ctrl+Z"
       >
-        <i class="fa-solid fa-rotate-left"></i> {{ t('common.undo') }}
+        <Undo2 :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.undo') }}
       </button>
       <button
         @click="store.redo()"
         :disabled="!store.canRedo || editorStore.layoutOptionPreview"
         :class="[
-          'px-4 py-2 transition-colors text-sm',
+          'px-2 py-2 transition-colors text-sm',
           store.canRedo
-            ? 'bg-gray-600 hover:bg-gray-700 text-white'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-tertiary'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         title="Ctrl+Y"
       >
-        <i class="fa-solid fa-rotate-right"></i> {{ t('common.redo') }}
+        <Redo2 :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.redo') }}
       </button>
 
       </template>
@@ -84,21 +84,21 @@
       <!-- 撮影モードボタン -->
       <button
         @click="showScreenshotDialog = true"
-        class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white transition-colors text-sm"
+        class="px-2 py-2 btn-tertiary transition-colors text-sm"
         :title="t('canvas.screenshotMode')"
       >
-        <i class="fa-solid fa-camera"></i>
+        <Camera :size="20" class="inline-block" aria-hidden="true" />
       </button>
 
       <!-- 表示モード切り替え -->
-      <div class="flex gap-1 bg-gray-700 p-1">
+      <div class="flex gap-1 bg-layer-02 p-1">
         <button
           @click="store.toggleDisplayMode()"
           :class="[
             'px-3 py-1 text-sm transition-colors',
             store.displayMode === 'legend'
-              ? 'bg-blue-600 text-white'
-              : 'bg-transparent text-gray-300 hover:text-white'
+              ? 'btn-primary'
+              : 'bg-transparent text-text-secondary hover:text-text-primary'
           ]"
         >
           {{ t('canvas.legend') }}
@@ -108,8 +108,8 @@
           :class="[
             'px-3 py-1 text-sm transition-colors',
             store.displayMode === 'matrix'
-              ? 'bg-blue-600 text-white'
-              : 'bg-transparent text-gray-300 hover:text-white'
+              ? 'btn-primary'
+              : 'bg-transparent text-text-secondary hover:text-text-primary'
           ]"
         >
           {{ t('canvas.matrixKeycode') }}
@@ -118,8 +118,8 @@
     </div>
 
     <!-- レイヤー選択行 -->
-    <div class="flex gap-2 items-center bg-gray-900 px-4 py-3">
-      <span class="text-sm text-gray-400">{{ t('canvas.layer') }}</span>
+    <div class="flex gap-2 items-center bg-background px-4 py-3">
+      <span class="text-sm text-text-secondary">{{ t('canvas.layer') }}</span>
 
       <!-- レイヤーボタン（0, 1, 2, ...） -->
       <div class="flex gap-1">
@@ -130,8 +130,8 @@
           :class="[
             'px-3 py-1 text-sm transition-colors',
             store.currentLayer === layer - 1
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              ? 'btn-primary'
+              : 'bg-layer-02 text-text-secondary hover:bg-layer-accent-02'
           ]"
         >
           {{ layer - 1 }}
@@ -139,7 +139,7 @@
       </div>
 
       <template v-if="!editorStore.layoutOptionPreview">
-      <div class="border-l border-gray-600 h-8 mx-2"></div>
+      <div class="border-l border-border-subtle-01 h-8 mx-2"></div>
 
       <!-- レイヤー数調整ボタン -->
       <button
@@ -148,8 +148,8 @@
         :class="[
           'px-3 py-1 text-sm font-semibold transition-colors',
           store.layout.layerCount > 1
-            ? 'bg-red-600 text-white hover:bg-red-700'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-danger'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         :title="t('canvas.deleteLayer')"
       >
@@ -161,8 +161,8 @@
         :class="[
           'px-3 py-1 text-sm font-semibold transition-colors',
           store.layout.layerCount < 16
-            ? 'bg-green-600 text-white hover:bg-green-700'
-            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+            ? 'btn-primary'
+            : 'bg-layer-01 text-text-disabled cursor-not-allowed'
         ]"
         :title="t('canvas.addLayer')"
       >
@@ -178,7 +178,7 @@
     <div
       v-else
       ref="containerRef"
-      class="flex-1 bg-gray-900 overflow-auto p-4 border border-gray-700 m-4"
+      class="flex-1 bg-background overflow-auto p-4 border border-border-subtle-01 m-4"
       tabindex="0"
     >
       <svg
@@ -205,7 +205,7 @@
               :y1="0"
               :x2="i * gridSize * keyUnit"
               :y2="(gridHeight - margin * 2) * keyUnit"
-              stroke="#666"
+              stroke="var(--border-strong-01)"
               stroke-width="0.5"
             />
             <line
@@ -215,7 +215,7 @@
               :y1="i * gridSize * keyUnit"
               :x2="(gridWidth - margin * 2) * keyUnit"
               :y2="i * gridSize * keyUnit"
-              stroke="#666"
+              stroke="var(--border-strong-01)"
               stroke-width="0.5"
             />
           </g>
@@ -238,7 +238,7 @@
           <!-- 共通の回転中心（キー選択・撮影画像には干渉しない） -->
           <g
             :transform="`translate(${layoutStore.rotationCenter.x * keyUnit}, ${layoutStore.rotationCenter.y * keyUnit})`"
-            stroke="#f59e0b"
+            stroke="var(--support-warning)"
             fill="none"
             pointer-events="none"
             aria-hidden="true"
@@ -255,8 +255,8 @@
           :y="selectionRect.y + marginPixels"
           :width="selectionRect.width"
           :height="selectionRect.height"
-          fill="rgba(59, 130, 246, 0.2)"
-          stroke="rgb(59, 130, 246)"
+          fill="var(--interactive)" fill-opacity="0.2"
+          stroke="var(--interactive)"
           stroke-width="2"
           pointer-events="none"
         />
@@ -272,6 +272,7 @@
 </template>
 
 <script setup lang="ts">
+import { Camera, ClipboardPaste, Copy, Plus, Redo2, Trash2, Undo2 } from 'lucide-vue-next'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeyboardStore } from '../stores/keyboard'

@@ -25,8 +25,8 @@
       role="tabpanel" :aria-labelledby="`${id}-properties-tab`" class="flex-1 min-h-0 overflow-auto"
     >
       <div v-if="editorStore.layoutOptionPreview" class="p-4 space-y-3">
-        <p class="text-sm text-gray-400">{{ t('sidebar.previewActive') }}</p>
-        <button type="button" @click="editorStore.setLayoutOptionPreview(false)" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm">{{ t('sidebar.returnToEditing') }}</button>
+        <p class="text-sm text-text-secondary">{{ t('sidebar.previewActive') }}</p>
+        <button type="button" @click="editorStore.setLayoutOptionPreview(false)" class="px-3 py-2 btn-primary text-sm">{{ t('sidebar.returnToEditing') }}</button>
       </div>
       <PropertyPanel v-show="!editorStore.layoutOptionPreview" active-tab="layout" />
     </div>

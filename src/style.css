@@ -26,6 +26,7 @@
 
 :root, html[data-theme="g100"] {
   color-scheme: dark;
+  --dark-surface: var(--layer-02);
   --background: #161616;
   --background-brand: #0f62fe;
   --background-inverse: #f4f4f4;
@@ -70,6 +71,7 @@
 
 html[data-theme="white"] {
   color-scheme: light;
+  --dark-surface: var(--background-inverse);
   --background: #ffffff;
   --background-brand: #0f62fe;
   --background-inverse: #393939;
@@ -130,6 +132,26 @@ body {
 }
 
 @layer components {
+  .btn-primary {
+    @apply bg-interactive text-text-on-color hover:brightness-90;
+  }
+
+  .btn-tertiary {
+    @apply border border-border-interactive text-link-primary hover:bg-highlight;
+  }
+
+  .btn-danger {
+    @apply bg-support-error text-text-on-color hover:brightness-90;
+  }
+
+  .control {
+    @apply bg-field-02 text-text-primary border-b border-border-strong-01 placeholder:text-text-placeholder;
+  }
+
+  .bg-overlay .control {
+    @apply bg-field-03 border-border-strong-02;
+  }
+
   .shell-ghost, .shell-select {
     @apply h-8 px-3 border border-border-strong-01 bg-transparent text-inherit;
   }
@@ -154,4 +176,20 @@ button, select, textarea, input {
 
 .shell :focus-visible {
   outline-color: var(--text-inverse);
+}
+
+.shell-select:focus {
+  border-color: var(--border-interactive);
+  outline: 2px solid var(--text-inverse);
+  outline-offset: -2px;
+}
+
+.control:focus, .bg-overlay .control:focus {
+  border-color: var(--border-interactive);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.text-xs {
+  letter-spacing: 0.32px;
 }

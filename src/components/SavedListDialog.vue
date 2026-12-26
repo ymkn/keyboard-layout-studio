@@ -1,50 +1,50 @@
 <template>
-  <div v-if="show" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-gray-800 shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
-      <div class="p-6 border-b border-gray-700">
-        <h2 class="text-xl font-bold text-white">{{ t('dialogs.openLayout.title') }}</h2>
+  <div v-if="show" class="fixed inset-0 bg-overlay flex items-center justify-center z-50">
+    <div class="bg-layer-02 max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col">
+      <div class="p-6 border-b border-border-subtle-02">
+        <h2 class="text-xl font-bold text-text-primary">{{ t('dialogs.openLayout.title') }}</h2>
       </div>
 
       <!-- タブ -->
-      <div class="flex border-b border-gray-700">
+      <div class="flex border-b border-border-subtle-02">
         <button
           @click="activeTab = 'local'"
           :class="[
-            'flex-1 px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'local'
-              ? 'text-white border-b-2 border-blue-500 bg-gray-700'
-              : 'text-gray-400 hover:text-white hover:bg-gray-700'
+              ? 'text-text-primary border-b-2 border-border-interactive'
+              : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
           ]"
         >
-          <i class="fa-solid fa-hard-drive mr-2"></i>
+          <HardDrive :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabLocal') }}
-          <span class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ localItems.length }}</span>
+          <span class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ localItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'gist'"
           :class="[
-            'flex-1 px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'gist'
-              ? 'text-white border-b-2 border-blue-500 bg-gray-700'
-              : 'text-gray-400 hover:text-white hover:bg-gray-700'
+              ? 'text-text-primary border-b-2 border-border-interactive'
+              : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
           ]"
         >
-          <i class="fa-brands fa-github mr-2"></i>
+          <Github :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabGist') }}
-          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ gistItems.length }}</span>
+          <span v-if="isLoggedIn" class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ gistItems.length }}</span>
         </button>
         <button
           @click="activeTab = 'preset'"
           :class="[
-            'flex-1 px-4 py-3 text-sm font-medium transition-colors',
+            'flex-1 px-1 sm:px-4 py-3 text-sm font-medium transition-colors',
             activeTab === 'preset'
-              ? 'text-white border-b-2 border-blue-500 bg-gray-700'
-              : 'text-gray-400 hover:text-white hover:bg-gray-700'
+              ? 'text-text-primary border-b-2 border-border-interactive'
+              : 'text-text-secondary hover:text-text-primary hover:bg-layer-03'
           ]"
         >
-          <i class="fa-solid fa-shapes mr-2"></i>
+          <Shapes :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
           {{ t('dialogs.openLayout.tabPreset') }}
-          <span class="ml-2 px-2 py-0.5 bg-gray-600 text-xs">{{ presets.length }}</span>
+          <span class="ml-2 px-2 py-0.5 bg-layer-accent-02 text-text-primary text-xs">{{ presets.length }}</span>
         </button>
       </div>
 
@@ -52,26 +52,26 @@
         <!-- プリセットタブ -->
         <template v-if="activeTab === 'preset'">
           <div v-if="presets.length === 0" class="text-center py-8">
-            <div class="text-gray-400">{{ t('dialogs.openLayout.noPresets') }}</div>
+            <div class="text-text-secondary">{{ t('dialogs.openLayout.noPresets') }}</div>
           </div>
 
-          <div v-else class="space-y-2">
+          <div v-else>
             <div
               v-for="preset in presets"
               :key="preset.id"
               @click="$emit('select-preset', preset)"
-              class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+              class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
             >
-              <div class="flex items-start">
+              <div class="flex items-center">
                 <div class="flex-1 min-w-0">
-                  <h3 class="text-white font-semibold truncate">{{ preset.name }}</h3>
-                  <p v-if="preset.description" class="text-gray-400 text-sm mt-1">
+                  <h3 class="text-text-primary font-semibold truncate">{{ preset.name }}</h3>
+                  <p v-if="preset.description" class="text-text-secondary text-sm mt-1">
                     {{ preset.description }}
                   </p>
                 </div>
                 <div class="ml-4 flex-shrink-0">
-                  <span class="px-2 py-1 bg-blue-600 text-white text-xs">
-                    <i class="fa-solid fa-shapes mr-1"></i>
+                  <span class="px-2 py-1 bg-layer-accent-02 text-text-primary text-xs">
+                    <Shapes :size="16" class="inline-block mr-1" aria-hidden="true" />
                     {{ t('dialogs.openLayout.template') }}
                   </span>
                 </div>
@@ -83,37 +83,37 @@
         <!-- ローカルタブ -->
         <template v-else-if="activeTab === 'local'">
           <div v-if="loading" class="text-center py-8">
-            <div class="text-gray-400">{{ t('common.loading') }}</div>
+            <div class="text-text-secondary">{{ t('common.loading') }}</div>
           </div>
 
           <div v-else-if="localItems.length === 0" class="text-center py-8">
-            <div class="text-gray-400">{{ t('dialogs.openLayout.noLocalLayouts') }}</div>
+            <div class="text-text-secondary">{{ t('dialogs.openLayout.noLocalLayouts') }}</div>
           </div>
 
-          <div v-else class="space-y-2">
+          <div v-else>
             <div
               v-for="item in localItems"
               :key="item.id"
               @click="$emit('select', item)"
-              class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+              class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
             >
-              <div class="flex items-start justify-between">
+              <div class="flex items-center justify-between">
                 <div class="flex-1 min-w-0">
-                  <h3 class="text-white font-semibold truncate">{{ item.filename }}</h3>
-                  <p v-if="item.description" class="text-gray-400 text-sm mt-1">
+                  <h3 class="text-text-primary font-semibold truncate">{{ item.filename }}</h3>
+                  <p v-if="item.description" class="text-text-secondary text-sm mt-1">
                     {{ item.description }}
                   </p>
-                  <p class="text-gray-500 text-xs mt-2">
+                  <p class="text-text-helper text-xs mt-2">
                     {{ t('dialogs.openLayout.updatedAt') }} {{ formatDate(item.updatedAt) }}
                   </p>
                 </div>
                 <div class="flex gap-2 ml-4">
                   <button
                     @click.stop="$emit('delete', item)"
-                    class="px-3 py-2 bg-red-600 text-white hover:bg-red-700 transition-colors"
+                    class="px-3 py-2 btn-danger transition-colors"
                     :title="t('common.delete')"
                   >
-                    <i class="fa-solid fa-trash-can"></i>
+                    <Trash2 :size="16" class="inline-block" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -125,63 +125,63 @@
         <template v-else>
           <!-- GitHub連携未設定時 -->
           <div v-if="!isGitHubConfigured" class="text-center py-8">
-            <div class="text-gray-400 mb-4">
-              <i class="fa-solid fa-circle-exclamation text-4xl mb-4 block text-yellow-500"></i>
+            <div class="text-text-secondary mb-4">
+              <CircleAlert :size="24" class="mx-auto mb-4 block text-support-warning" aria-hidden="true" />
               {{ t('github.notConfigured') }}
             </div>
           </div>
           <!-- 未ログイン時 -->
           <div v-else-if="!isLoggedIn" class="text-center py-8">
-            <div class="text-gray-400 mb-4 whitespace-pre-line">
-              <i class="fa-brands fa-github text-4xl mb-4 block"></i>
+            <div class="text-text-secondary mb-4 whitespace-pre-line">
+              <Github :size="24" class="mx-auto mb-4 block" aria-hidden="true" />
               {{ t('dialogs.openLayout.gistLoginRequired') }}
             </div>
             <button
               @click="$emit('login')"
-              class="px-4 py-2 bg-gray-600 text-white hover:bg-gray-700 transition-colors"
+              class="px-4 py-2 btn-primary transition-colors"
             >
-              <i class="fa-brands fa-github mr-2"></i>
+              <Github :size="16" class="hidden sm:inline-block mr-2" aria-hidden="true" />
               {{ t('header.loginWithGitHub') }}
             </button>
           </div>
 
           <template v-else>
             <div v-if="loading" class="text-center py-8">
-              <div class="text-gray-400">{{ t('common.loading') }}</div>
+              <div class="text-text-secondary">{{ t('common.loading') }}</div>
             </div>
 
             <div v-else-if="error" class="text-center py-8">
-              <div class="text-red-400">{{ error }}</div>
+              <div class="text-text-error">{{ error }}</div>
             </div>
 
             <div v-else-if="gistItems.length === 0" class="text-center py-8">
-              <div class="text-gray-400">{{ t('dialogs.openLayout.noGistLayouts') }}</div>
+              <div class="text-text-secondary">{{ t('dialogs.openLayout.noGistLayouts') }}</div>
             </div>
 
-            <div v-else class="space-y-2">
+            <div v-else>
               <div
                 v-for="item in gistItems"
                 :key="item.id + (item.gistFileKey || '')"
                 @click="$emit('select', item)"
-                class="bg-gray-700 p-4 hover:bg-gray-600 transition-colors cursor-pointer"
+                class="border-b border-border-subtle-02 px-4 py-3 hover:bg-layer-03 transition-colors cursor-pointer"
               >
-                <div class="flex items-start justify-between">
+                <div class="flex items-center justify-between">
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-white font-semibold truncate">{{ item.filename }}</h3>
-                    <p v-if="item.description" class="text-gray-400 text-sm mt-1">
+                    <h3 class="text-text-primary font-semibold truncate">{{ item.filename }}</h3>
+                    <p v-if="item.description" class="text-text-secondary text-sm mt-1">
                       {{ item.description }}
                     </p>
-                    <p class="text-gray-500 text-xs mt-2">
+                    <p class="text-text-helper text-xs mt-2">
                       {{ t('dialogs.openLayout.updatedAt') }} {{ formatDate(item.updatedAt) }}
                     </p>
                   </div>
                   <div class="flex gap-2 ml-4">
                     <button
                       @click.stop="$emit('delete', item)"
-                      class="px-3 py-2 bg-red-600 text-white hover:bg-red-700 transition-colors"
+                      class="px-3 py-2 btn-danger transition-colors"
                       :title="t('common.delete')"
                     >
-                      <i class="fa-solid fa-trash-can"></i>
+                      <Trash2 :size="16" class="inline-block" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -191,10 +191,10 @@
         </template>
       </div>
 
-      <div class="p-6 border-t border-gray-700 flex justify-end">
+      <div class="p-6 border-t border-border-subtle-02 flex justify-end">
         <button
           @click="$emit('cancel')"
-          class="px-4 py-2 bg-gray-600 text-white hover:bg-gray-700 transition-colors"
+          class="px-4 py-2 btn-tertiary transition-colors"
         >
           {{ t('common.cancel') }}
         </button>
@@ -204,6 +204,7 @@
 </template>
 
 <script setup lang="ts">
+import { CircleAlert, Github, HardDrive, Shapes, Trash2 } from 'lucide-vue-next'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SavedLayoutItem } from '../types/github'

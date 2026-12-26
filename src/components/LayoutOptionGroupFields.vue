@@ -1,21 +1,21 @@
 <template>
   <details class="text-xs" :aria-label="t('layoutOptions.settings')">
-    <summary class="cursor-pointer text-gray-400 hover:text-white py-1">{{ t('layoutOptions.settings') }}</summary>
-    <div class="space-y-2 border border-gray-700 p-2 mt-1">
-      <label class="block text-gray-400">
+    <summary class="cursor-pointer text-text-secondary hover:text-text-primary py-1">{{ t('layoutOptions.settings') }}</summary>
+    <div class="space-y-2 border border-border-subtle-01 p-2 mt-1">
+      <label class="block text-text-secondary">
         {{ t('layoutOptions.groupName') }}
-        <input :value="name" @change="renameGroup" class="field mt-1" :aria-label="t('layoutOptions.groupName')" />
+        <input :value="name" @change="renameGroup" class="control field mt-1" :aria-label="t('layoutOptions.groupName')" />
       </label>
-      <p class="text-gray-400">{{ t(isToggle ? 'layoutOptions.checkbox' : 'layoutOptions.dropdown') }}</p>
+      <p class="text-text-secondary">{{ t(isToggle ? 'layoutOptions.checkbox' : 'layoutOptions.dropdown') }}</p>
       <template v-if="!isToggle">
         <div v-for="(choice, index) in choices" :key="index" class="flex gap-1">
-          <input :value="choice" @change="renameChoice(index, $event)" class="field min-w-0" :aria-label="t('layoutOptions.choiceName', { number: index + 1 })" />
-          <button v-if="choices.length > 2" type="button" @click="removeChoice(index)" class="text-gray-400 hover:text-red-400 px-1" :aria-label="t('layoutOptions.removeChoice', { name: choice })">×</button>
+          <input :value="choice" @change="renameChoice(index, $event)" class="control field min-w-0" :aria-label="t('layoutOptions.choiceName', { number: index + 1 })" />
+          <button v-if="choices.length > 2" type="button" @click="removeChoice(index)" class="text-text-secondary hover:text-support-error px-1" :aria-label="t('layoutOptions.removeChoice', { name: choice })">×</button>
         </div>
-        <button type="button" @click="addChoice" class="text-blue-300 hover:text-blue-200">+ {{ t('layoutOptions.addChoice') }}</button>
+        <button type="button" @click="addChoice" class="text-link-primary hover:text-link-primary-hover">+ {{ t('layoutOptions.addChoice') }}</button>
       </template>
-      <button v-else type="button" @click="convertToDropdown" class="text-blue-300 hover:text-blue-200">{{ t('layoutOptions.convertToDropdown') }}</button>
-      <button type="button" @click="removeGroup" :title="t('layoutOptions.removeHint')" class="text-red-400 hover:text-red-300">{{ t('layoutOptions.removeGroup') }}</button>
+      <button v-else type="button" @click="convertToDropdown" class="text-link-primary hover:text-link-primary-hover">{{ t('layoutOptions.convertToDropdown') }}</button>
+      <button type="button" @click="removeGroup" :title="t('layoutOptions.removeHint')" class="text-text-error hover:text-text-error">{{ t('layoutOptions.removeGroup') }}</button>
     </div>
   </details>
 </template>
@@ -73,5 +73,5 @@ function removeGroup() {
 </script>
 
 <style scoped>
-.field { @apply w-full px-2 py-1 bg-gray-700 text-white border border-gray-600; }
+.field { @apply w-full px-2 py-1; }
 </style>

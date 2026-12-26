@@ -1,8 +1,8 @@
 <template>
   <div class="h-screen flex flex-col bg-background">
     <header class="shell h-12 shrink-0 bg-background-inverse text-text-inverse px-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
-      <div class="flex items-center gap-3">
-        <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain" />
+      <div class="flex shrink-0 items-center gap-3">
+        <img src="/kls-logo.png" alt="Keyboard Layout Studio" class="h-8 object-contain bg-dark-surface" />
         <button
           @click="showAboutDialog = true"
           class="text-xs opacity-80 hover:opacity-100 transition-colors cursor-pointer"
@@ -38,13 +38,13 @@
           @click="showNewLayoutDialog = true"
           class="shell-ghost"
         >
-          <i class="fa-solid fa-file-circle-plus"></i> {{ t('common.newLayout') }}
+          <FilePlus2 :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.newLayout') }}
         </button>
         <button
           @click="handleOpenLayout"
           class="shell-ghost"
         >
-          <i class="fa-solid fa-folder-open"></i> {{ t('common.open') }}
+          <FolderOpen :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.open') }}
         </button>
         <!-- 保存ボタン + 保存先トグル -->
         <div class="flex items-center">
@@ -52,7 +52,7 @@
             @click="handleSaveLayout"
             class="px-4 h-8 bg-interactive text-text-on-color font-semibold border-r border-text-on-color"
           >
-            <i class="fa-solid fa-floppy-disk"></i> {{ t('common.save') }}
+            <Save :size="20" class="inline-block" aria-hidden="true" /> {{ t('common.save') }}
           </button>
           <div class="flex">
             <button
@@ -65,7 +65,7 @@
               ]"
               :title="t('header.saveToLocal')"
             >
-              <i class="fa-solid fa-hard-drive"></i>
+              <HardDrive :size="20" class="inline-block" aria-hidden="true" />
             </button>
             <button
               @click="store.isLoggedIn ? store.setSaveDestination('gist') : (showGitHubLoginDialog = true)"
@@ -78,7 +78,7 @@
               ]"
               :title="store.isLoggedIn ? t('header.saveToGist') : t('header.pleaseLoginGitHub')"
             >
-              <i class="fa-brands fa-github"></i>
+              <Github :size="20" class="inline-block" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -95,7 +95,7 @@
             @click="showGitHubLoginDialog = true"
             class="shell-ghost"
           >
-            <i class="fa-brands fa-github"></i> {{ t('header.loginWithGitHub') }}
+            <Github :size="20" class="inline-block" aria-hidden="true" /> {{ t('header.loginWithGitHub') }}
           </button>
         </div>
       </div>
@@ -133,9 +133,9 @@
         <!-- タブコンテンツ -->
         <div class="flex-1 overflow-hidden">
           <!-- レイアウトタブ -->
-          <div v-show="activeTab === 'layout'" class="h-full flex" @keydown="handleLayoutKeyDown">
+          <div v-show="activeTab === 'layout'" class="h-full flex overflow-x-auto" @keydown="handleLayoutKeyDown">
             <!-- キャンバスエリア -->
-            <div class="flex-1 overflow-auto">
+            <div class="flex-1 min-w-full md:min-w-0 overflow-auto">
               <KeyboardCanvas />
             </div>
             <EditorSidebar />
@@ -176,6 +176,7 @@
     <!-- 削除確認ダイアログ -->
     <ConfirmDialog
       :show="showDeleteConfirmDialog"
+      danger
       :title="t('dialogs.deleteLayout.title')"
       :message="t('dialogs.deleteLayout.message', { name: layoutToDelete?.filename })"
       :confirm-text="t('dialogs.deleteLayout.confirm')"
@@ -210,8 +211,8 @@
     <div
       v-if="toast.isVisible.value"
       :class="[
-        'fixed top-20 right-4 text-white px-6 py-3 shadow-lg z-50',
-        toast.type.value === 'success' ? 'bg-green-600' : 'bg-red-600'
+        'fixed top-20 right-4 bg-dark-surface text-text-on-color border-l-4 px-6 py-3 z-50',
+        toast.type.value === 'success' ? 'border-support-success' : 'border-support-error'
       ]"
     >
       {{ toast.message.value }}
@@ -220,7 +221,7 @@
 </template>
 
 <script setup lang="ts">
-import { Moon, Sun } from 'lucide-vue-next'
+import { FilePlus2, FolderOpen, Github, HardDrive, Moon, Save, Sun } from 'lucide-vue-next'
 import { computed, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import KeyboardCanvas from './components/KeyboardCanvas.vue'

@@ -8,6 +8,7 @@ export default {
     extend: {
       fontFamily: { sans: ['var(--font-sans)'], mono: ['var(--font-mono)'] },
       colors: {
+        'dark-surface': 'var(--dark-surface)',
         'background': 'var(--background)',
         'background-brand': 'var(--background-brand)',
         'background-inverse': 'var(--background-inverse)',

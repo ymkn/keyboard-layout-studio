@@ -12,12 +12,13 @@
       class="opacity-80 hover:opacity-100 transition-colors"
       title="ログアウト"
     >
-      <i class="fa-solid fa-right-from-bracket"></i>
+      <LogOut :size="16" class="inline-block" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { LogOut } from 'lucide-vue-next'
 import type { GitHubAuth } from '../types/github'
 
 defineProps<{

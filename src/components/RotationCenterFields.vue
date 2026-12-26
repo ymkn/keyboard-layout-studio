@@ -1,8 +1,8 @@
 <template>
   <div class="property-section">
-    <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ t('propertyPanel.rotationCenter') }}</h3>
+    <h3 class="text-xs text-text-secondary mb-2">{{ t('propertyPanel.rotationCenter') }}</h3>
     <div class="flex gap-2">
-      <label v-for="axis in axes" :key="axis" class="flex-1 min-w-0 text-sm text-gray-400">
+      <label v-for="axis in axes" :key="axis" class="flex-1 min-w-0 text-xs text-text-secondary">
         {{ axis.toUpperCase() }}
         <input
           type="number"
@@ -10,13 +10,13 @@
           min="0"
           :max="axis === 'x' ? APP_CONFIG.MAX_KEY_X : APP_CONFIG.MAX_KEY_Y"
           :step="APP_CONFIG.MOVE_STEP"
-          class="mt-1 w-full px-2 py-1 bg-gray-700 text-white border border-gray-600 text-sm"
+          class="mt-1 w-full px-2 py-1 control text-sm"
           @change="updateCoordinate(axis, $event)"
           @keydown.enter="blurInput"
         />
       </label>
     </div>
-    <p class="text-xs text-gray-500 mt-2 whitespace-pre-line">{{ t('propertyPanel.rotationCenterHint') }}</p>
+    <p class="text-xs text-text-helper mt-2 whitespace-pre-line">{{ t('propertyPanel.rotationCenterHint') }}</p>
   </div>
 </template>
 

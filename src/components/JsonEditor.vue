@@ -1,16 +1,16 @@
 <template>
-  <div class="h-full flex bg-gray-800">
+  <div class="h-full flex bg-layer-01">
     <!-- 左側: JSON エディタ -->
-    <div class="flex-1 flex flex-col border-r border-gray-700">
+    <div class="flex-1 flex flex-col border-r border-border-subtle-01">
       <!-- ツールバー -->
-      <div class="px-4 py-3 border-b border-gray-700 flex items-center justify-between">
+      <div class="px-4 py-3 border-b border-border-subtle-01 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span v-if="hasChanges" class="text-xs text-yellow-400">{{ t('common.unsaved') }}</span>
+          <span v-if="hasChanges" class="text-xs text-text-primary border-l-4 border-support-warning pl-2">{{ t('common.unsaved') }}</span>
         </div>
         <div class="flex gap-2">
           <button
             @click="formatJson"
-            class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-sm transition-colors"
+            class="px-3 py-1 btn-tertiary text-sm transition-colors"
           >
             {{ t('common.format') }}
           </button>
@@ -20,8 +20,8 @@
             :class="[
               'px-3 py-1 text-sm transition-colors',
               hasChanges
-                ? 'bg-orange-600 hover:bg-orange-700 text-white'
-                : 'bg-gray-700 text-gray-500 cursor-not-allowed'
+                ? 'btn-primary'
+                : 'bg-layer-02 text-text-helper cursor-not-allowed'
             ]"
             :title="t('jsonEditor.resetTooltip')"
           >
@@ -33,8 +33,8 @@
             :class="[
               'px-3 py-1 text-sm transition-colors',
               hasChanges
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : 'bg-gray-700 text-gray-500 cursor-not-allowed'
+                ? 'btn-primary'
+                : 'bg-layer-02 text-text-helper cursor-not-allowed'
             ]"
           >
             {{ t('common.apply') }}
@@ -52,19 +52,15 @@
       />
 
       <!-- エラー表示 -->
-      <div v-if="error" class="px-4 py-3 bg-red-900 border-b border-red-700">
+      <div v-if="error" class="px-4 py-3 bg-layer-02 border-b border-support-error">
         <div class="flex items-start gap-2">
-          <svg class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <CircleAlert :size="20" class="text-text-error shrink-0 mt-0.5" aria-hidden="true" />
           <div class="flex-1">
-            <p class="text-sm font-semibold text-red-200">{{ t('jsonEditor.jsonError') }}</p>
-            <p class="text-xs text-red-300 mt-1">{{ error }}</p>
+            <p class="text-sm font-semibold text-text-error">{{ t('jsonEditor.jsonError') }}</p>
+            <p class="text-xs text-text-error mt-1">{{ error }}</p>
           </div>
-          <button @click="error = null" class="text-red-400 hover:text-red-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button @click="error = null" class="text-text-error" :aria-label="t('common.close')">
+            <X :size="20" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -74,13 +70,13 @@
         <textarea
           v-model="jsonText"
           @input="onInput"
-          class="w-full h-full p-4 bg-gray-900 text-gray-100 border-0 focus:outline-none font-mono text-sm resize-none"
+          class="w-full h-full p-4 control font-mono text-sm resize-none"
           spellcheck="false"
         ></textarea>
       </div>
 
       <!-- ステータスバー -->
-      <div class="px-4 py-2 border-t border-gray-700 flex items-center justify-between text-xs text-gray-400">
+      <div class="px-4 py-2 border-t border-border-subtle-01 flex items-center justify-between text-xs text-text-secondary">
         <div>
           {{ lineCount }} {{ t('jsonEditor.lines') }}, {{ charCount }} {{ t('jsonEditor.chars') }}
         </div>
@@ -91,19 +87,19 @@
     </div>
 
     <!-- 右側: プロパティパネル -->
-    <div class="w-80 flex flex-col bg-gray-800">
+    <div class="w-80 flex flex-col bg-layer-01">
       <!-- スクロール可能なコンテンツ -->
       <div class="flex-1 overflow-auto">
         <!-- インポート -->
-        <div class="border-b border-gray-700">
+        <div class="border-b border-border-subtle-01">
           <div class="px-4 py-3">
-            <h2 class="text-lg font-semibold text-white">{{ t('jsonEditor.import') }}</h2>
-            <p class="text-sm text-gray-400 mt-1">{{ t('jsonEditor.importDescription') }}</p>
+            <h2 class="text-base font-semibold text-text-primary">{{ t('jsonEditor.import') }}</h2>
+            <p class="text-sm text-text-secondary mt-1">{{ t('jsonEditor.importDescription') }}</p>
           </div>
           <div class="px-4 pb-4">
             <button
               @click="triggerKLEImport"
-              class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
+              class="w-full px-4 py-2 btn-tertiary font-medium transition-colors"
             >
               {{ t('jsonEditor.importKLE') }}
             </button>
@@ -111,28 +107,28 @@
         </div>
 
         <!-- エクスポート -->
-        <div class="border-b border-gray-700">
+        <div class="border-b border-border-subtle-01">
           <div class="px-4 py-3">
-            <h2 class="text-lg font-semibold text-white">{{ t('jsonEditor.export') }}</h2>
-            <p class="text-sm text-gray-400 mt-1">{{ t('jsonEditor.exportDescription') }}</p>
+            <h2 class="text-base font-semibold text-text-primary">{{ t('jsonEditor.export') }}</h2>
+            <p class="text-sm text-text-secondary mt-1">{{ t('jsonEditor.exportDescription') }}</p>
           </div>
           <div class="px-4 pb-4">
             <div class="space-y-3">
               <button
                 @click="handleExportQMK"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
+                class="w-full px-4 py-2 btn-tertiary font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportQMK') }}
               </button>
               <button
                 @click="handleExportVial"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
+                class="w-full px-4 py-2 btn-tertiary font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportVial') }}
               </button>
               <button
                 @click="handleExportKeymapC"
-                class="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium transition-colors"
+                class="w-full px-4 py-2 btn-tertiary font-medium transition-colors"
               >
                 {{ t('jsonEditor.exportKeymapC') }}
               </button>
@@ -145,6 +141,7 @@
 </template>
 
 <script setup lang="ts">
+import { CircleAlert, X } from 'lucide-vue-next'
 import { ref, computed, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeyboardStore } from '../stores/keyboard'
